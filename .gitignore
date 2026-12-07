@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+supabase/functions/.env
+supabase/.temp/
+.DS_Store
+Thumbs.db
+*.log
+coverage/
+playwright-report/
+test-results/

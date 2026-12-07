@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f5f8">
+  <meta name="description" content="Calculadora web moderna, científica y precisa, con historial local y sincronización opcional.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://pelanbadatwmwsutssjh.supabase.co; font-src 'self'; connect-src 'self' https://pelanbadatwmwsutssjh.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <title>Calculadora — Precisa y sencilla</title>
+  <link rel="icon" type="image/svg+xml" href="./public/icons/favicon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./src/styles/main.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="primary-sidebar" aria-label="Navegación principal">
+      <a class="brand" href="#calculadora" aria-label="Inicio de Calculadora">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 5H6l8 7-8 7h12"/></svg></span>
+        <span class="brand-name">Calculadora<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="primary-nav">
+        <button class="nav-item is-active" type="button" data-view="calculator" aria-current="page"><span class="nav-icon">▦</span><span>Calculadora</span></button>
+        <button class="nav-item" type="button" data-view="history"><span class="nav-icon">◷</span><span>Historial</span><span class="nav-count" id="history-count">0</span></button>
+        <button class="nav-item" type="button" data-view="favorites"><span class="nav-icon">☆</span><span>Favoritos</span></button>
+        <button class="nav-item" type="button" data-view="settings"><span class="nav-icon">⚙</span><span>Preferencias</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-status"><span class="status-dot"></span><span>Disponible sin conexión</span></div>
+        <button class="account-card" type="button" id="open-account">
+          <span class="avatar" id="account-avatar"><img id="account-avatar-image" alt="" hidden><span id="account-avatar-initial">G</span></span>
+          <span class="account-copy"><strong id="account-label">Modo invitado</strong><small id="account-subtitle">Datos en este dispositivo</small></span>
+          <span class="account-arrow">↗</span>
+        </button>
+      </div>
+    </aside>
+    <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Cerrar navegación" hidden></button>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-brand" id="mobile-brand" type="button" aria-label="Volver a la calculadora"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 5H6l8 7-8 7h12"/></svg></span><strong>Calculadora<span class="brand-dot">.</span></strong></button>
+        <div class="topbar-context"><span class="eyebrow">HERRAMIENTA DE CÁLCULO</span><span class="context-title" id="page-title">Calculadora</span></div>
+        <div class="topbar-actions">
+          <div class="mode-switch" id="mode-switch" role="group" aria-label="Modo de calculadora">
+            <button type="button" class="mode-button is-selected" data-mode="standard" aria-pressed="true">Estándar</button>
+            <button type="button" class="mode-button" data-mode="scientific" aria-pressed="false">Científica</button>
+          </div>
+          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema" title="Cambiar tema">◐</button>
+          <button class="mobile-menu-button icon-button" id="mobile-menu" type="button" aria-label="Abrir navegación" aria-controls="primary-sidebar" aria-expanded="false">☰</button>
+        </div>
+      </header>
+
+      <div class="content-area">
+        <section class="view-panel" id="view-calculator" data-view-panel="calculator">
+          <div class="calculator-layout">
+            <section class="calculator-card surface" aria-label="Calculadora">
+              <div class="calculator-card-header">
+                <div><span class="section-kicker">ESPACIO DE CÁLCULO</span><h1>Calculadora</h1></div>
+                <div class="angle-control" id="angle-control" hidden>
+                  <button type="button" class="angle-button is-active" data-angle="DEG" aria-pressed="true">DEG</button>
+                  <button type="button" class="angle-button" data-angle="RAD" aria-pressed="false">RAD</button>
+                </div>
+              </div>
+
+              <div class="display-panel" aria-live="polite" aria-atomic="false">
+                <div class="display-meta"><span id="display-mode">ESTÁNDAR</span><span class="memory-indicator" id="memory-indicator" hidden>MEMORIA ACTIVA</span></div>
+                <label class="sr-only" for="expression-input">Expresión matemática</label>
+                <input id="expression-input" class="expression-input" type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Empieza a calcular" aria-describedby="expression-hint">
+                <p id="expression-hint" class="display-hint">Escribe una operación o utiliza el teclado</p>
+                <div class="result-row"><span class="result-equals">=</span><output id="result-output" class="result-output">0</output></div>
+                <div class="display-footer"><span id="result-status">Resultado listo</span><button id="copy-result" class="copy-button" type="button" disabled>Copiar resultado <span aria-hidden="true">⧉</span></button></div>
+              </div>
+
+              <div class="memory-row" aria-label="Funciones de memoria">
+                <button type="button" data-key="MC" class="memory-key" title="Borrar memoria">MC</button>
+                <button type="button" data-key="MR" class="memory-key" title="Recuperar memoria">MR</button>
+                <button type="button" data-key="M+" class="memory-key" title="Sumar a memoria">M+</button>
+                <button type="button" data-key="M-" class="memory-key" title="Restar de memoria">M−</button>
+                <button type="button" data-key="MS" class="memory-key" title="Guardar en memoria">MS</button>
+              </div>
+
+              <div class="scientific-grid" id="scientific-grid" hidden aria-label="Funciones científicas">
+                <button type="button" data-insert="sin(" class="scientific-key">sin</button>
+                <button type="button" data-insert="cos(" class="scientific-key">cos</button>
+                <button type="button" data-insert="tan(" class="scientific-key">tan</button>
+                <button type="button" data-insert="asin(" class="scientific-key">sin⁻¹</button>
+                <button type="button" data-insert="acos(" class="scientific-key">cos⁻¹</button>
+                <button type="button" data-insert="atan(" class="scientific-key">tan⁻¹</button>
+                <button type="button" data-insert="sqrt(" class="scientific-key">√</button>
+                <button type="button" data-insert="root(" class="scientific-key">ⁿ√x</button>
+                <button type="button" data-insert="^2" class="scientific-key">x²</button>
+                <button type="button" data-insert="^3" class="scientific-key">x³</button>
+                <button type="button" data-insert="^" class="scientific-key">xʸ</button>
+                <button type="button" data-insert="log(" class="scientific-key">log</button>
+                <button type="button" data-insert="ln(" class="scientific-key">ln</button>
+                <button type="button" data-insert="abs(" class="scientific-key">abs</button>
+                <button type="button" data-insert="inv(" class="scientific-key">1/x</button>
+                <button type="button" data-insert="exp(" class="scientific-key">eˣ</button>
+                <button type="button" data-insert="!" class="scientific-key">n!</button>
+                <button type="button" data-insert="mod(" class="scientific-key">mod</button>
+                <button type="button" data-insert="PI" class="scientific-key">π</button>
+                <button type="button" data-insert="e" class="scientific-key">e</button>
+              </div>
+
+              <div class="keypad" id="keypad" aria-label="Teclado de la calculadora">
+                <button type="button" class="key key-utility" data-action="clear">AC</button>
+                <button type="button" class="key key-utility" data-insert="(" aria-label="Abrir paréntesis">(</button>
+                <button type="button" class="key key-utility" data-insert=")" aria-label="Cerrar paréntesis">)</button>
+                <button type="button" class="key key-operator" data-action="backspace" aria-label="Borrar último carácter">⌫</button>
+
+                <button type="button" class="key" data-insert="7">7</button>
+                <button type="button" class="key" data-insert="8">8</button>
+                <button type="button" class="key" data-insert="9">9</button>
+                <button type="button" class="key key-operator" data-insert="/">÷</button>
+
+                <button type="button" class="key" data-insert="4">4</button>
+                <button type="button" class="key" data-insert="5">5</button>
+                <button type="button" class="key" data-insert="6">6</button>
+                <button type="button" class="key key-operator" data-insert="*">×</button>
+
+                <button type="button" class="key" data-insert="1">1</button>
+                <button type="button" class="key" data-insert="2">2</button>
+                <button type="button" class="key" data-insert="3">3</button>
+                <button type="button" class="key key-operator" data-insert="-">−</button>
+
+                <button type="button" class="key key-utility" data-action="sign">±</button>
+                <button type="button" class="key" data-insert="0">0</button>
+                <button type="button" class="key" data-insert=".">.</button>
+                <button type="button" class="key key-operator" data-insert="+">+</button>
+
+                <button type="button" class="key key-utility" data-insert="%">%</button>
+                <button type="button" class="key key-utility" data-insert="," aria-label="Separador de argumentos">,</button>
+                <button type="button" class="key key-favorite" id="save-favorite" aria-label="Guardar expresión en favoritos" title="Guardar en favoritos">☆</button>
+                <button type="button" class="key key-equals" data-action="equals">=</button>
+              </div>
+              <p class="keyboard-hint"><span class="keyboard-symbol">⌨</span> También puedes escribir con tu teclado. <kbd>Enter</kbd> calcula · <kbd>Esc</kbd> limpia</p>
+            </section>
+
+            <aside class="right-rail">
+              <section class="surface rail-card">
+                <div class="rail-heading"><div><span class="section-kicker">ACTIVIDAD RECIENTE</span><h2>Últimos cálculos</h2></div><button type="button" class="text-action" data-view="history">Ver todo</button></div>
+                <div id="recent-history" class="recent-list"><div class="empty-inline">Todavía no hay operaciones guardadas.</div></div>
+              </section>
+              <section class="surface rail-card info-card">
+                <div class="info-icon">⌁</div><h2>Cálculos con precisión</h2>
+                <p>Las operaciones decimales habituales conservan precisión exacta. Las funciones científicas trascendentes utilizan la precisión de coma flotante del motor matemático del navegador.</p>
+                <button type="button" class="text-action" data-view="settings">Ajustar precisión <span aria-hidden="true">→</span></button>
+              </section>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-history" data-view-panel="history" hidden>
+          <div class="page-heading"><div><span class="section-kicker">TUS OPERACIONES</span><h1>Historial</h1><p>Revisa, recupera y organiza tus cálculos recientes.</p></div><button class="button button-secondary" id="clear-history" type="button">Limpiar historial</button></div>
+          <div class="surface data-card"><div class="toolbar"><label class="search-field"><span>⌕</span><input type="search" id="history-search" placeholder="Buscar expresión o resultado…"></label><select id="history-filter" aria-label="Filtrar historial"><option value="all">Todas las operaciones</option><option value="favorites">Solo favoritas</option><option value="today">Hoy</option><option value="week">Últimos 7 días</option></select></div><div id="history-list" class="record-list"><div class="empty-state"><span class="empty-icon">◷</span><strong>Tu historial aparecerá aquí</strong><p>Las operaciones que calcules se pueden guardar y recuperar en cualquier momento.</p></div></div></div>
+        </section>
+
+        <section class="view-panel" id="view-favorites" data-view-panel="favorites" hidden>
+          <div class="page-heading"><div><span class="section-kicker">ACCESO RÁPIDO</span><h1>Favoritos</h1><p>Guarda las expresiones que utilizas con frecuencia.</p></div></div>
+          <div class="surface data-card"><div id="favorites-list" class="record-list"><div class="empty-state"><span class="empty-icon">☆</span><strong>Aún no tienes favoritos</strong><p>Guarda cualquier expresión desde la calculadora para encontrarla aquí.</p></div></div></div>
+        </section>
+
+        <section class="view-panel" id="view-settings" data-view-panel="settings" hidden>
+          <div class="page-heading"><div><span class="section-kicker">PERSONALIZACIÓN</span><h1>Preferencias</h1><p>Configura la apariencia y el comportamiento de tu calculadora.</p></div></div>
+          <form id="settings-form" class="settings-grid">
+            <section class="surface settings-card profile-settings-card">
+              <div class="settings-card-heading"><span class="settings-icon">◎</span><div><h2>Tu perfil</h2><p>Personaliza tu nombre, usuario y foto de cuenta.</p></div></div>
+              <div id="profile-guest" class="profile-guest"><p>Inicia sesión para crear tu perfil y sincronizarlo con tu cuenta.</p><button type="button" class="button button-secondary" id="profile-open-account">Iniciar sesión o registrarme</button></div>
+              <div id="profile-editor" class="profile-editor" hidden>
+                <div class="profile-avatar-editor">
+                  <span class="avatar profile-avatar" id="profile-avatar-preview"><img id="profile-avatar-image" alt="Vista previa del avatar" hidden><span id="profile-avatar-initial">U</span></span>
+                  <div class="profile-avatar-controls"><label class="field-label" for="profile-avatar-file">Imagen de perfil</label><input id="profile-avatar-file" type="file" accept="image/jpeg,image/png,image/webp"><p class="field-note" id="profile-avatar-status">Puedes subir una foto JPEG, PNG o WebP de hasta 1,4 MB.</p><button type="button" class="text-action" id="profile-remove-avatar" hidden>Quitar foto de perfil</button></div>
+                </div>
+                <div class="profile-fields">
+                  <div><label class="field-label" for="profile-display-name">Nombre</label><input id="profile-display-name" type="text" maxlength="80" autocomplete="name" placeholder="Tu nombre"></div>
+                  <div><label class="field-label" for="profile-username">Nombre de usuario</label><div class="username-input"><span aria-hidden="true">@</span><input id="profile-username" type="text" maxlength="24" minlength="3" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,23}" autocomplete="username" placeholder="tuusuario"></div><p class="field-note">De 3 a 24 caracteres: letras, números, puntos, guiones y guiones bajos.</p></div>
+                  <div class="profile-email-field"><label class="field-label" for="profile-email">Correo de la cuenta</label><input id="profile-email" type="email" disabled></div>
+                </div>
+                <div class="profile-save-row"><button type="button" class="button button-primary" id="save-profile">Guardar perfil</button></div>
+                <section class="profile-security-section" aria-labelledby="profile-security-title">
+                  <div class="profile-security-heading"><span class="settings-icon">⌑</span><div><h3 id="profile-security-title">Seguridad de la cuenta</h3><p>Actualiza el correo y la contraseña de acceso.</p></div></div>
+                  <div class="profile-security-grid">
+                    <section class="profile-security-panel" aria-labelledby="email-change-title">
+                      <h4 id="email-change-title">Cambiar correo electrónico</h4>
+                      <label class="field-label" for="profile-new-email">Correo nuevo</label>
+                      <input id="profile-new-email" type="email" autocomplete="email" maxlength="254" placeholder="nuevo@correo.com">
+                      <label class="field-label" for="email-change-current-password">Confirma con tu contraseña actual</label>
+                      <input id="email-change-current-password" type="password" autocomplete="current-password" maxlength="128" placeholder="Contraseña actual">
+                      <button type="button" class="button button-secondary button-full" id="request-email-change">Enviar confirmación</button>
+                      <p class="field-note security-status" id="email-change-status" aria-live="polite"></p>
+                      <p class="field-note">El correo solo cambiará después de abrir el enlace enviado a la nueva dirección. El enlace caduca en 30 minutos.</p>
+                    </section>
+                    <section class="profile-security-panel" aria-labelledby="password-change-title">
+                      <h4 id="password-change-title">Cambiar contraseña</h4>
+                      <label class="field-label" for="password-current">Contraseña actual</label>
+                      <input id="password-current" type="password" autocomplete="current-password" maxlength="128" placeholder="Contraseña actual">
+                      <label class="field-label" for="password-new">Contraseña nueva</label>
+                      <input id="password-new" type="password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="Mínimo 10 caracteres">
+                      <label class="field-label" for="password-confirm">Confirmar contraseña nueva</label>
+                      <input id="password-confirm" type="password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="Repite la contraseña nueva">
+                      <button type="button" class="button button-secondary button-full" id="change-password">Cambiar contraseña</button>
+                      <p class="field-note security-status" id="password-change-status" aria-live="polite"></p>
+                      <p class="field-note">Por seguridad, al cambiar la contraseña se cerrarán las demás sesiones activas.</p>
+                    </section>
+                  </div>
+                </section>
+              </div>
+            </section>
+            <section class="surface settings-card"><div class="settings-card-heading"><span class="settings-icon">◐</span><div><h2>Apariencia</h2><p>Elige cómo quieres ver la aplicación.</p></div></div><label class="field-label" for="theme-select">Tema de color</label><select id="theme-select"><option value="system">Seguir el sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></section>
+            <section class="surface settings-card"><div class="settings-card-heading"><span class="settings-icon">123</span><div><h2>Formato numérico</h2><p>Controla cuántos decimales se muestran.</p></div></div><label class="field-label" for="precision-select">Decimales de presentación</label><select id="precision-select"><option value="6">6 decimales</option><option value="8">8 decimales</option><option value="10">10 decimales</option><option value="12">12 decimales</option><option value="15">15 decimales</option><option value="20">20 decimales</option><option value="24">24 decimales</option></select><p class="field-note">La precisión de presentación no modifica los valores internos exactos.</p></section>
+            <section class="surface settings-card"><div class="settings-card-heading"><span class="settings-icon">∠</span><div><h2>Modo científico</h2><p>Configura el sistema angular predeterminado.</p></div></div><label class="field-label" for="angle-select">Unidad angular</label><select id="angle-select"><option value="DEG">Grados (DEG)</option><option value="RAD">Radianes (RAD)</option></select></section>
+            <section class="surface settings-card"><div class="settings-card-heading"><span class="settings-icon">☁</span><div><h2>Datos y sincronización</h2><p>Tu historial local permanece disponible sin conexión.</p></div></div><div class="sync-status"><span class="status-dot"></span><span id="sync-status-text">Guardado en este dispositivo</span></div><label class="sync-checkbox"><input id="sync-enabled" type="checkbox"> Sincronizar automáticamente al completar cambios</label><p class="field-note">Solo se activa después de iniciar sesión y aceptar la combinación o importación inicial.</p><button type="button" class="button button-secondary button-full" id="settings-account">Administrar cuenta y sincronización</button></section>
+            <div class="settings-actions"><button type="button" class="button button-ghost" id="discard-settings" hidden>Descartar cambios</button><button type="submit" class="button button-primary">Guardar preferencias</button></div>
+          </form>
+        </section>
+      </div>
+      <footer class="app-footer"><span>Calculadora <span class="footer-version">v1.0</span></span><span>Las operaciones locales no requieren una cuenta.</span></footer>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog class="modal" id="account-modal" aria-labelledby="account-modal-title">
+    <form method="dialog"><button class="modal-close" aria-label="Cerrar" value="close">×</button></form>
+    <div class="modal-heading"><span class="modal-symbol">◎</span><span class="section-kicker">CUENTA Y SINCRONIZACIÓN</span><h2 id="account-modal-title">Tus cálculos, en tus dispositivos</h2><p>Inicia sesión para sincronizar el historial, favoritos y preferencias. La calculadora funciona también sin cuenta.</p></div>
+    <div class="account-feedback" id="account-feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+    <div class="auth-tabs" id="auth-tabs" role="tablist"><button type="button" class="auth-tab is-active" data-auth-tab="login" role="tab" aria-selected="true">Iniciar sesión</button><button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">Crear cuenta</button></div>
+    <form class="auth-form" id="auth-form">
+      <label class="field-label" for="auth-email">Correo electrónico</label><input id="auth-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="tu@correo.com">
+      <label class="field-label" for="auth-password">Contraseña</label><input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128" placeholder="Mínimo 10 caracteres">
+      <div id="confirm-password-wrap" hidden><label class="field-label" for="auth-confirm-password">Confirmar contraseña</label><input id="auth-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="Repite tu contraseña"></div>
+      <button type="submit" class="button button-primary button-full" id="auth-submit">Iniciar sesión</button>
+      <button type="button" class="text-action reset-link" id="forgot-password">¿Olvidaste tu contraseña?</button>
+      <p class="auth-note">La cuenta utiliza autenticación propia del proyecto. No se utiliza Supabase Auth.</p>
+    </form>
+    <div class="account-signed-in" id="account-signed-in" hidden><div class="signed-user"><span class="avatar avatar-large" id="signed-avatar"><img id="signed-avatar-image" alt="" hidden><span id="signed-avatar-initial">U</span></span><div><strong id="signed-email">usuario@correo.com</strong><small>Sesión personalizada activa</small></div></div><p class="field-note">Al iniciar sesión, puedes importar tu historial local o mantener separados los datos de este dispositivo.</p><div class="account-actions"><button class="button button-primary button-full" id="sync-now" type="button">Sincronizar mis datos</button><button class="button button-secondary button-full" id="logout-button" type="button">Cerrar sesión</button></div></div>
+  </dialog>
+
+  <dialog class="modal" id="import-modal" aria-labelledby="import-modal-title">
+    <div class="modal-heading"><span class="modal-symbol">⇄</span><span class="section-kicker">PRIMERA SINCRONIZACIÓN</span><h2 id="import-modal-title">¿Qué hacemos con tus cálculos locales?</h2><p>Hay operaciones guardadas en este dispositivo. Elige cómo iniciar tu historial en la nube.</p></div>
+    <div class="import-options"><button type="button" class="import-option" data-import="merge"><strong>Combinar historiales</strong><span>Importar los cálculos locales y conservar los que ya están en la cuenta.</span></button><button type="button" class="import-option" data-import="cloud"><strong>Usar solo la cuenta</strong><span>Descargar el historial en la nube a este dispositivo sin importar el local.</span></button><button type="button" class="import-option" data-import="local"><strong>Mantenerlos separados</strong><span>No importar ni reemplazar los datos locales.</span></button></div>
+  </dialog>
+
+  <dialog class="modal modal-small" id="email-change-modal" aria-labelledby="email-change-confirm-title">
+    <div class="modal-heading"><span class="modal-symbol">✉</span><span class="section-kicker">SEGURIDAD DE LA CUENTA</span><h2 id="email-change-confirm-title">Confirmar nuevo correo</h2><p>Solo se cambiará el correo cuando confirmes esta acción. Después tendrás que iniciar sesión de nuevo.</p></div>
+    <input type="hidden" id="email-change-token">
+    <p class="field-note security-status" id="email-change-confirm-status" role="status" aria-live="polite"></p>
+    <div class="account-actions"><button type="button" class="button button-primary button-full" id="email-change-confirm">Confirmar cambio de correo</button><button type="button" class="button button-secondary button-full" id="email-change-cancel">Cancelar</button></div>
+  </dialog>
+
+  <dialog class="modal modal-small" id="reset-modal" aria-labelledby="reset-title">
+    <div class="modal-heading"><span class="section-kicker">NUEVA CONTRASEÑA</span><h2 id="reset-title">Actualiza tu contraseña</h2><p>Elige una contraseña de al menos 10 caracteres. El enlace solo se puede utilizar una vez.</p></div>
+    <form id="reset-form" class="auth-form"><input type="hidden" id="reset-token"><label class="field-label" for="reset-password">Nueva contraseña</label><input id="reset-password" type="password" autocomplete="new-password" required minlength="10" maxlength="128"><label class="field-label" for="reset-confirm-password">Confirmar contraseña</label><input id="reset-confirm-password" type="password" autocomplete="new-password" required minlength="10" maxlength="128"><button class="button button-primary button-full" id="reset-submit" type="submit">Actualizar contraseña</button></form>
+  </dialog>
+
+  <dialog class="modal modal-small" id="recovery-modal" aria-labelledby="recovery-title">
+    <form method="dialog"><button class="modal-close" aria-label="Cerrar" value="close">×</button></form>
+    <div class="modal-heading"><span class="section-kicker">RECUPERACIÓN SEGURA</span><h2 id="recovery-title">Restablecer contraseña</h2><p>Te enviaremos las instrucciones si el correo está asociado a una cuenta.</p></div>
+    <form id="recovery-form" class="auth-form"><label class="field-label" for="recovery-email">Correo electrónico</label><input id="recovery-email" type="email" autocomplete="email" required placeholder="tu@correo.com"><button class="button button-primary button-full" type="submit">Enviar instrucciones</button></form>
+  </dialog>
+</body>
+</html>

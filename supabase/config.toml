@@ -1,0 +1,38 @@
+project_id = "pelanbadatwmwsutssjh"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+
+[db.migrations]
+enabled = true
+schema_paths = []
+
+# Autenticación propia: el gateway no debe exigir un JWT de Supabase Auth.
+# Cada función valida X-Session-Token o valida su entrada pública y rate-limit.
+[functions.register]
+verify_jwt = false
+[functions.login]
+verify_jwt = false
+[functions.logout]
+verify_jwt = false
+[functions.session]
+verify_jwt = false
+[functions.password-recovery]
+verify_jwt = false
+[functions.password-reset]
+verify_jwt = false
+[functions.cloud-data]
+verify_jwt = false
+
+[functions.profile]
+verify_jwt = false
+[functions.account-security]
+verify_jwt = false
