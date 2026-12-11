@@ -7,6 +7,48 @@ export function formatDisplay(value) {
   const grouped = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   return decimal === undefined ? grouped : `${grouped}.${decimal}`;
 }
+const NUMBER_TOKEN = /(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/g;
+
+export function formatExpressionWithMap(value) {
+  const expression = String(value ?? '');
+  const separatorPositions = new Set();
+
+  for (const match of expression.matchAll(NUMBER_TOKEN)) {
+    const token = match[0];
+    const mantissa = token.split(/[eE]/, 1)[0];
+    const integerPart = mantissa.split('.', 1)[0];
+    for (let offset = integerPart.length - 3; offset > 0; offset -= 3) {
+      separatorPositions.add(match.index + offset);
+    }
+  }
+
+  let formatted = '';
+  const rawToDisplay = new Array(expression.length + 1);
+  for (let index = 0; index <= expression.length; index += 1) {
+    if (separatorPositions.has(index)) formatted += ' ';
+    rawToDisplay[index] = formatted.length;
+    if (index < expression.length) formatted += expression[index];
+  }
+
+  return { formatted, rawToDisplay };
+}
+
+export function formatExpression(value) {
+  return formatExpressionWithMap(value).formatted;
+}
+
+export function expressionDisplayPositionToRaw(value, displayPosition) {
+  const expression = String(value ?? '');
+  const safePosition = Math.max(0, Math.min(expression.length, Number(displayPosition) || 0));
+  return expression.slice(0, safePosition).replace(/\s/g, '').length;
+}
+
+export function expressionRawPositionToDisplay(value, rawPosition) {
+  const { rawToDisplay } = formatExpressionWithMap(value);
+  const safePosition = Math.max(0, Math.min(rawToDisplay.length - 1, Number(rawPosition) || 0));
+  return rawToDisplay[safePosition];
+}
+
 export function formatTimestamp(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return 'Fecha desconocida';

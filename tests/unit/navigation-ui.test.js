@@ -68,11 +68,39 @@ test('email change links open an explicit confirmation dialog instead of consumi
 
 test('service worker cache version is bumped so installed clients refresh the changed UI', async () => {
   const worker = await read('../../sw.js');
-  assert.match(worker, /calculadora-static-v5/);
+  assert.match(worker, /calculadora-static-v6/);
 });
 
 test('HTML ids remain unique across Preferences and email confirmation dialog', async () => {
   const html = await read('../../index.html');
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
   assert.equal(ids.length, new Set(ids).size, 'index.html must not contain duplicate ids');
+});
+
+
+test('mobile calculator hides the keyboard hint and keeps the expression field off the virtual keyboard', async () => {
+  const html = await read('../../index.html');
+  const controller = await read('../../src/controllers/CalculatorController.js');
+  const responsive = await read('../../src/styles/responsive.css');
+  assert.match(html, /id="expression-input"[^>]*inputmode="none"[^>]*readonly/);
+  assert.match(responsive, /@media\(max-width:700px\)[^]*?\.keyboard-hint\{display:none!important\}/);
+  assert.match(responsive, /@media\(pointer:coarse\)\{\.keyboard-hint\{display:none!important\}/);
+  assert.match(controller, /input\.readOnly = mobile/);
+  assert.match(controller, /Usa las teclas de la calculadora para introducir la operación/);
+  assert.match(controller, /expressionInput\.addEventListener\('focus',[\s\S]*?expressionInput\.blur\(\)/);
+  assert.match(controller, /addEventListener\('pageshow',[\s\S]*?suppressMobileExpressionFocus/);
+  assert.match(controller, /addEventListener\('visibilitychange',[\s\S]*?suppressMobileExpressionFocus/);
+  assert.doesNotMatch(controller, /expression\.focus\(/);
+});
+
+
+test('expression input formats thousands and always scrolls to the newest end of the expression', async () => {
+  const view = await read('../../src/views/CalculatorView.js');
+  const formatter = await read('../../src/utils/format.js');
+  const controller = await read('../../src/controllers/CalculatorController.js');
+  assert.match(view, /formatExpression\(model\.expression\.value\)/);
+  assert.match(view, /this\.expression\.scrollLeft = this\.expression\.scrollWidth/);
+  assert.match(formatter, /expressionRawPositionToDisplay/);
+  assert.match(controller, /expressionDisplayPositionToRaw/);
+  assert.doesNotMatch(controller, /this\.view\.expression\.focus\(/);
 });

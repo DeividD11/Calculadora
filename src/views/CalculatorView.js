@@ -1,4 +1,4 @@
-import { escapeHTML, formatTimestamp, formatDisplay } from '../utils/format.js';
+import { escapeHTML, formatTimestamp, formatDisplay, formatExpression } from '../utils/format.js';
 
 export class CalculatorView {
   constructor() {
@@ -10,7 +10,7 @@ export class CalculatorView {
     this.memoryIndicator = document.querySelector('#memory-indicator');
   }
   renderCalculator(model) {
-    if (this.expression.value !== model.expression.value) this.expression.value = model.expression.value;
+    const formattedExpression = formatExpression(model.expression.value);\n    if (this.expression.value !== formattedExpression) this.expression.value = formattedExpression;\n    this.expression.scrollLeft = this.expression.scrollWidth;
     this.result.textContent = model.result?.result ? formatDisplay(model.result.result) : '0';
     this.status.textContent = model.error ? model.error.message : model.hasResult ? 'Cálculo completado' : model.expression.value ? 'Vista previa' : 'Resultado listo';
     this.status.classList.toggle('is-error', Boolean(model.error));

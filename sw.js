@@ -1,4 +1,4 @@
-const CACHE_NAME = 'calculadora-static-v5';
+const CACHE_NAME = 'calculadora-static-v6';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest', './public/icons/favicon.svg',
   './src/main.js',

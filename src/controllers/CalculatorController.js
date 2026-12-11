@@ -1,5 +1,5 @@
 import { CalculatorEngine, CalculatorError, Rational } from '../services/CalculatorEngine.js';
-import { createId } from '../utils/format.js';
+import { createId, expressionDisplayPositionToRaw, expressionRawPositionToDisplay } from '../utils/format.js';
 
 const VIEW_TITLES = { calculator: 'Calculadora', history: 'Historial', favorites: 'Favoritos', settings: 'Preferencias' };
 
@@ -81,9 +81,11 @@ export class CalculatorController {
       const button = event.target.closest('[data-key]');
       if (button) this.handleMemory(button.dataset.key);
     });
-    document.querySelector('#expression-input').addEventListener('input', (event) => {
-      this.model.setExpression(event.target.value);
-      this.updatePreview();
+    const expressionInput = this.view.expression;
+    expressionInput.setAttribute('inputmode', 'none');
+    expressionInput.addEventListener('input', (event) => this.handleExpressionInput(event));
+    expressionInput.addEventListener('focus', () => {
+      if (this.isMobileCalculatorDevice()) expressionInput.blur();
     });
     document.querySelector('#expression-input').addEventListener('keydown', (event) => {
       if (event.key === 'Enter') { event.preventDefault(); this.equals(); }
@@ -133,7 +135,18 @@ export class CalculatorController {
     document.querySelector('#theme-toggle').addEventListener('click', () => this.toggleTheme());
     document.querySelector('#mobile-menu').addEventListener('click', () => this.setSidebarOpen(!document.body.classList.contains('menu-open')));
     document.querySelector('#sidebar-backdrop').addEventListener('click', () => this.setSidebarOpen(false));
-    window.addEventListener('resize', () => { if (window.innerWidth > 700) this.setSidebarOpen(false); });
+    window.addEventListener('resize', () => {
+      this.configureExpressionInput();
+      if (window.innerWidth > 700) this.setSidebarOpen(false);
+    });
+    window.addEventListener('pageshow', () => this.suppressMobileExpressionFocus());
+    window.addEventListener('focus', () => this.suppressMobileExpressionFocus());
+    window.addEventListener('pagehide', () => this.view.expression.blur());
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') this.view.expression.blur();
+      else this.suppressMobileExpressionFocus();
+    });
+    this.configureExpressionInput();
 
     document.querySelector('#open-account').addEventListener('click', () => { this.setSidebarOpen(false); this.openAccount(); });
     document.querySelector('#settings-account').addEventListener('click', () => this.openAccount());
@@ -149,6 +162,38 @@ export class CalculatorController {
     document.querySelector('#forgot-password').addEventListener('click', () => this.openRecovery());
     document.querySelector('#recovery-form').addEventListener('submit', (event) => this.submitRecovery(event));
     document.querySelector('#reset-form').addEventListener('submit', (event) => this.submitPasswordReset(event));
+  }
+
+  isMobileCalculatorDevice() {
+    return window.matchMedia?.('(max-width: 700px), (pointer: coarse)').matches ?? window.innerWidth <= 700;
+  }
+
+  configureExpressionInput() {
+    const input = this.view.expression;
+    const mobile = this.isMobileCalculatorDevice();
+    input.readOnly = mobile;
+    input.setAttribute('inputmode', 'none');
+    input.setAttribute('aria-readonly', String(mobile));
+    document.querySelector('#expression-hint').textContent = mobile
+      ? 'Usa las teclas de la calculadora para introducir la operación.'
+      : 'Escribe una operación o utiliza el teclado de la calculadora.';
+    if (mobile) input.blur();
+  }
+
+  suppressMobileExpressionFocus() {
+    if (!this.isMobileCalculatorDevice() || this.activeView !== 'calculator') return;
+    this.view.expression.blur();
+  }
+
+  handleExpressionInput(event) {
+    const input = event.currentTarget;
+    const displayStart = input.selectionStart ?? input.value.length;
+    const displayEnd = input.selectionEnd ?? displayStart;
+    const rawStart = expressionDisplayPositionToRaw(input.value, displayStart);
+    const rawEnd = expressionDisplayPositionToRaw(input.value, displayEnd);
+    const rawExpression = input.value.replace(/\s/g, '').slice(0, 512);
+    this.model.setExpression(rawExpression);
+    this.updatePreview({ cursorStart: Math.min(rawStart, rawExpression.length), cursorEnd: Math.min(rawEnd, rawExpression.length) });
   }
 
   setSidebarOpen(open) {
@@ -298,7 +343,7 @@ export class CalculatorController {
     });
   }
 
-  updatePreview() {
+  updatePreview({ cursorStart = null, cursorEnd = cursorStart } = {}) {
     const expression = this.model.expression.value.trim();
     if (!expression) { this.model.result = null; this.model.error = null; }
     else {
@@ -312,24 +357,29 @@ export class CalculatorController {
       }
     }
     this.view.renderCalculator(this.model);
+    if (cursorStart !== null) {
+      const start = expressionRawPositionToDisplay(this.model.expression.value, cursorStart);
+      const end = expressionRawPositionToDisplay(this.model.expression.value, cursorEnd ?? cursorStart);
+      this.view.expression.setSelectionRange(start, end);
+    }
     this.persist();
   }
 
   insert(value) {
     const operators = ['+', '-', '*', '/', '^', '%', '!'];
+    let start = this.model.expression.value.length;
+    let end = start;
     if (this.model.hasResult) {
       if (operators.includes(value)) this.model.expression.set(`(${this.model.lastResultCanonical ?? this.model.result?.canonical ?? '0'})`);
       else this.model.expression.clear();
       this.model.hasResult = false;
+      start = end = this.model.expression.value.length;
+    } else if (document.activeElement === this.view.expression && !this.view.expression.readOnly) {
+      start = expressionDisplayPositionToRaw(this.view.expression.value, this.view.expression.selectionStart ?? this.view.expression.value.length);
+      end = expressionDisplayPositionToRaw(this.view.expression.value, this.view.expression.selectionEnd ?? start);
     }
-    const input = this.view.expression;
-    const start = input.selectionStart ?? input.value.length;
-    const end = input.selectionEnd ?? start;
     const nextPosition = this.model.insert(value, start, end);
-    input.value = this.model.expression.value;
-    input.focus({ preventScroll: true });
-    input.setSelectionRange(nextPosition, nextPosition);
-    this.updatePreview();
+    this.updatePreview({ cursorStart: nextPosition });
   }
 
   handleAction(action) {
@@ -340,27 +390,25 @@ export class CalculatorController {
   }
   clear() {
     this.model.clear();
-    this.view.expression.value = '';
-    this.updatePreview();
-    this.view.expression.focus({ preventScroll: true });
+    this.updatePreview({ cursorStart: 0 });
   }
   deleteLast() {
     const input = this.view.expression;
-    const start = input.selectionStart ?? input.value.length;
-    const end = input.selectionEnd ?? start;
+    let start = this.model.expression.value.length;
+    let end = start;
+    if (document.activeElement === input && !input.readOnly) {
+      start = expressionDisplayPositionToRaw(input.value, input.selectionStart ?? input.value.length);
+      end = expressionDisplayPositionToRaw(input.value, input.selectionEnd ?? start);
+    }
     const next = this.model.backspace(start, end);
-    input.value = this.model.expression.value;
-    input.focus({ preventScroll: true });
-    input.setSelectionRange(next, next);
-    this.updatePreview();
+    this.updatePreview({ cursorStart: next });
   }
   toggleSign() {
     const expression = this.model.expression.value.trim();
     if (!expression) { this.model.setExpression('-'); }
     else if (expression.startsWith('-(') && expression.endsWith(')')) this.model.setExpression(expression.slice(2, -1));
     else this.model.setExpression(`-(${expression})`);
-    this.view.expression.value = this.model.expression.value;
-    this.updatePreview();
+    this.updatePreview({ cursorStart: this.model.expression.value.length });
   }
   equals() {
     const expression = this.model.expression.value.trim();
@@ -464,10 +512,8 @@ export class CalculatorController {
       if (favorite) { favorite.lastUsedAt = new Date().toISOString(); this.persist(); this.requestBackgroundSync(); }
       this.model.setExpression(item.expression);
       this.model.angleMode = item.angleMode || this.model.angleMode;
-      this.view.expression.value = item.expression;
       this.navigate('calculator');
-      this.updatePreview();
-      this.view.expression.focus({ preventScroll: true });
+      this.updatePreview({ cursorStart: this.model.expression.value.length });
     } else if (action === 'copy') {
       this.copyText(item.result);
     } else if (action === 'favorite') {
