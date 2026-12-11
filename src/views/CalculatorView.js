@@ -10,7 +10,9 @@ export class CalculatorView {
     this.memoryIndicator = document.querySelector('#memory-indicator');
   }
   renderCalculator(model) {
-    const formattedExpression = formatExpression(model.expression.value);\n    if (this.expression.value !== formattedExpression) this.expression.value = formattedExpression;\n    this.expression.scrollLeft = this.expression.scrollWidth;
+    const formattedExpression = formatExpression(model.expression.value);
+    if (this.expression.value !== formattedExpression) this.expression.value = formattedExpression;
+    this.expression.scrollLeft = this.expression.scrollWidth;
     this.result.textContent = model.result?.result ? formatDisplay(model.result.result) : '0';
     this.status.textContent = model.error ? model.error.message : model.hasResult ? 'Cálculo completado' : model.expression.value ? 'Vista previa' : 'Resultado listo';
     this.status.classList.toggle('is-error', Boolean(model.error));
