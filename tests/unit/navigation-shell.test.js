@@ -102,7 +102,7 @@ test('the loading screen receives the selected theme before styles render and of
   assert.match(init, /dataset\.themeBooting = 'true'/);
   assert.match(variables, /:root\[data-theme="dark"\]/);
   assert.match(records, /\.app-loading\{[^}]*background:var\(--app-bg/);
-  assert.match(worker, /calculadora-static-v36/);
+  assert.match(worker, /calculadora-static-v37/);
   assert.match(worker, /\.\/src\/utils\/theme-init\.js/);
   assert.match(worker, /\.\/src\/styles\/navigation\.css/);
   assert.match(html, /rel="modulepreload" href="\.\/src\/main\.js"/);

@@ -24,7 +24,7 @@ test('estados reutilizables de carga, vacío y error están estilizados', () => 
   for (const token of ['.view-skeleton', '.view-empty-state', '.view-error-state', '[aria-busy="true"]', 'prefers-reduced-motion']) assert.ok(bodyCss.includes(token), token);
   assert.match(html, /id="privacy-inventory-status"[^>]*role="status"[^>]*aria-live="polite"/);
   assert.match(html, /id="active-session-list"[^>]*aria-live="polite"/);
-  assert.match(worker, /calculadora-static-v36/);
+  assert.match(worker, /calculadora-static-v37/);
   assert.match(worker, /src\/styles\/body\.css/);
 });
 

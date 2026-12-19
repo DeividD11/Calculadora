@@ -35,7 +35,7 @@ test('statistics styles and modules are included in the MVC shell and service wo
   assert.match(mainCss, /statistics\.css/);
   assert.match(css, /@media\(max-width:700px\)/);
   assert.match(css, /var\(--surface\)/);
-  assert.match(worker, /calculadora-static-v36/);
+  assert.match(worker, /calculadora-static-v37/);
   for (const path of ['StatisticsModel.js', 'StatisticsService.js', 'StatisticsView.js', 'statistics.css']) assert.match(worker, new RegExp(path.replace('.', '\\.')));
   assert.doesNotMatch(service, /\beval\s*\(|new Function\s*\(/);
   assert.match(view, /canvas/);
