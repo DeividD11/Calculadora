@@ -37,7 +37,7 @@ test('template category filter uses the project field styling and responsive rul
 
 test('solver assets are precached and cache version is renewed', async () => {
   const worker = await read('../../sw.js');
-  assert.match(worker, /calculadora-static-v35/);
+  assert.match(worker, /calculadora-static-v36/);
   assert.match(worker, /SolverModel\.js/);
   assert.match(worker, /MathSolverService\.js/);
   assert.match(worker, /SolverView\.js/);

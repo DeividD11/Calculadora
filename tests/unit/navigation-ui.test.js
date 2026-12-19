@@ -69,10 +69,7 @@ test('email change links open an explicit confirmation dialog instead of consumi
 
 test('service worker cache version is bumped so installed clients refresh the changed UI', async () => {
   const worker = await read('../../sw.js');
-<<<<<<< HEAD
-  assert.match(worker, /calculadora-static-v6/);
-=======
-  assert.match(worker, /calculadora-static-v35/);
+  assert.match(worker, /calculadora-static-v36/);
   assert.match(worker, /MathTemplateModel\.js/);
   assert.match(worker, /MathTemplateService\.js/);
   assert.match(worker, /MathTemplateView\.js/);
@@ -88,7 +85,6 @@ test('service worker cache version is bumped so installed clients refresh the ch
   assert.match(worker, /ConversionModel\.js/);
   assert.match(worker, /UnitConversionService\.js/);
   assert.match(worker, /conversions\.css/);
->>>>>>> 73f1389 (release: publicar Calculadora v1.24.1)
 });
 
 test('HTML ids remain unique across Preferences and email confirmation dialog', async () => {
@@ -98,24 +94,6 @@ test('HTML ids remain unique across Preferences and email confirmation dialog', 
 });
 
 
-<<<<<<< HEAD
-test('mobile calculator hides the keyboard hint and keeps the expression field off the virtual keyboard', async () => {
-  const html = await read('../../index.html');
-  const controller = await read('../../src/controllers/CalculatorController.js');
-  const responsive = await read('../../src/styles/responsive.css');
-  assert.match(html, /id="expression-input"[^>]*inputmode="none"[^>]*readonly/);
-  assert.match(responsive, /@media\(max-width:700px\)[^]*?\.keyboard-hint\{display:none!important\}/);
-  assert.match(responsive, /@media\(pointer:coarse\)\{\.keyboard-hint\{display:none!important\}/);
-  assert.match(controller, /input\.readOnly = mobile/);
-  assert.match(controller, /Usa las teclas de la calculadora para introducir la operación/);
-  assert.match(controller, /expressionInput\.addEventListener\('focus',[\s\S]*?expressionInput\.blur\(\)/);
-  assert.match(controller, /addEventListener\('pageshow',[\s\S]*?suppressMobileExpressionFocus/);
-  assert.match(controller, /addEventListener\('visibilitychange',[\s\S]*?suppressMobileExpressionFocus/);
-  assert.doesNotMatch(controller, /expression\.focus\(/);
-});
-
-
-=======
 test('expression input remains editable on mobile and desktop and preserves selection for keypad edits', async () => {
   const html = await read('../../index.html');
   const controller = await read('../../src/controllers/CalculatorController.js');
@@ -132,7 +110,6 @@ test('expression input remains editable on mobile and desktop and preserves sele
   assert.doesNotMatch(controller, /this\.view\.expression\.focus\(/);
 });
 
->>>>>>> 73f1389 (release: publicar Calculadora v1.24.1)
 test('expression input formats thousands and always scrolls to the newest end of the expression', async () => {
   const view = await read('../../src/views/CalculatorView.js');
   const formatter = await read('../../src/utils/format.js');
@@ -143,8 +120,6 @@ test('expression input formats thousands and always scrolls to the newest end of
   assert.match(controller, /expressionDisplayPositionToRaw/);
   assert.doesNotMatch(controller, /this\.view\.expression\.focus\(/);
 });
-<<<<<<< HEAD
-=======
 
 
 test('mobile sidebar close control dismisses the drawer and returns keyboard focus to its opener', async () => {
@@ -163,4 +138,3 @@ test('mobile topbar keeps enough height without the calculator mode switch and c
   assert.match(navCss, /\.global-search-trigger>span:first-child\{display:inline-grid;place-items:center/);
   assert.match(navCss, /@media\(max-width:480px\)[\s\S]*?\.topbar\.topbar-without-mode\{min-height:100px/);
 });
->>>>>>> 73f1389 (release: publicar Calculadora v1.24.1)

@@ -1,12 +1,8 @@
 import { CalculatorEngine, CalculatorError, Rational } from '../services/CalculatorEngine.js';
-<<<<<<< HEAD
-import { createId, expressionDisplayPositionToRaw, expressionRawPositionToDisplay } from '../utils/format.js';
-=======
 import { createId, escapeHTML, formatTimestamp, expressionDisplayPositionToRaw, expressionRawPositionToDisplay } from '../utils/format.js';
 import { normalizeRecordTags } from '../models/HistoryModel.js';
 import { SyncStateModel, SYNC_MODULES, SYNC_MODULE_LABELS, syncFingerprint, replaceSyncCollectionItem } from '../models/SyncStateModel.js';
 import { showAppLoading, hideAppLoading } from '../utils/app-loading.js';
->>>>>>> 73f1389 (release: publicar Calculadora v1.24.1)
 
 const VIEW_TITLES = { calculator: 'Calculadora', conversions: 'Conversiones', finances: 'Finanzas y compras', templates: 'Plantillas', solver: 'Solucionador', graph: 'Modo gráfico', statistics: 'Estadística', projects: 'Proyectos', history: 'Historial', favorites: 'Favoritos', settings: 'Preferencias', privacy: 'Mis datos' };
 
@@ -169,18 +165,11 @@ export class CalculatorController {
       if (button) this.handleMemory(button.dataset.key);
     });
     const expressionInput = this.view.expression;
-<<<<<<< HEAD
-    expressionInput.setAttribute('inputmode', 'none');
-    expressionInput.addEventListener('input', (event) => this.handleExpressionInput(event));
-    expressionInput.addEventListener('focus', () => {
-      if (this.isMobileCalculatorDevice()) expressionInput.blur();
-=======
     expressionInput.readOnly = false;
     expressionInput.setAttribute('inputmode', 'text');
     expressionInput.addEventListener('input', (event) => this.handleExpressionInput(event));
     ['select', 'click', 'keyup', 'mouseup', 'touchend', 'blur'].forEach((type) => {
       expressionInput.addEventListener(type, () => this.rememberExpressionSelection());
->>>>>>> 73f1389 (release: publicar Calculadora v1.24.1)
     });
     document.querySelector('#expression-input').addEventListener('keydown', (event) => {
       if (event.key === 'Enter') { event.preventDefault(); if (!event.repeat) this.equals(); }
@@ -432,23 +421,12 @@ export class CalculatorController {
     document.querySelector('#sidebar-backdrop').addEventListener('click', () => this.setSidebarOpen(false));
     window.addEventListener('resize', () => {
       this.configureExpressionInput();
-<<<<<<< HEAD
-      if (window.innerWidth > 700) this.setSidebarOpen(false);
-    });
-    window.addEventListener('pageshow', () => this.suppressMobileExpressionFocus());
-    window.addEventListener('focus', () => this.suppressMobileExpressionFocus());
-    window.addEventListener('pagehide', () => this.view.expression.blur());
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden') this.view.expression.blur();
-      else this.suppressMobileExpressionFocus();
-=======
       if (window.innerWidth > 960) this.setSidebarOpen(false);
     });
     window.addEventListener('beforeunload', (event) => { if (this.activeView === 'settings' && this.hasSettingsChanges()) { event.preventDefault(); event.returnValue = ''; } });
     window.addEventListener('pagehide', () => this.view.expression.blur());
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') this.view.expression.blur();
->>>>>>> 73f1389 (release: publicar Calculadora v1.24.1)
     });
     this.configureExpressionInput();
 
@@ -512,21 +490,6 @@ export class CalculatorController {
 
   configureExpressionInput() {
     const input = this.view.expression;
-<<<<<<< HEAD
-    const mobile = this.isMobileCalculatorDevice();
-    input.readOnly = mobile;
-    input.setAttribute('inputmode', 'none');
-    input.setAttribute('aria-readonly', String(mobile));
-    document.querySelector('#expression-hint').textContent = mobile
-      ? 'Usa las teclas de la calculadora para introducir la operación.'
-      : 'Escribe una operación o utiliza el teclado de la calculadora.';
-    if (mobile) input.blur();
-  }
-
-  suppressMobileExpressionFocus() {
-    if (!this.isMobileCalculatorDevice() || this.activeView !== 'calculator') return;
-    this.view.expression.blur();
-=======
     input.readOnly = false;
     input.setAttribute('inputmode', 'text');
     input.setAttribute('aria-readonly', 'false');
@@ -550,7 +513,6 @@ export class CalculatorController {
       start: expressionDisplayPositionToRaw(input.value, displayStart),
       end: expressionDisplayPositionToRaw(input.value, displayEnd),
     };
->>>>>>> 73f1389 (release: publicar Calculadora v1.24.1)
   }
 
   handleExpressionInput(event) {
@@ -560,10 +522,7 @@ export class CalculatorController {
     const rawStart = expressionDisplayPositionToRaw(input.value, displayStart);
     const rawEnd = expressionDisplayPositionToRaw(input.value, displayEnd);
     const rawExpression = input.value.replace(/\s/g, '').slice(0, 512);
-<<<<<<< HEAD
-=======
     this.expressionSelection = { start: Math.min(rawStart, rawExpression.length), end: Math.min(rawEnd, rawExpression.length) };
->>>>>>> 73f1389 (release: publicar Calculadora v1.24.1)
     this.model.setExpression(rawExpression);
     this.updatePreview({ cursorStart: Math.min(rawStart, rawExpression.length), cursorEnd: Math.min(rawEnd, rawExpression.length) });
   }
@@ -790,18 +749,12 @@ export class CalculatorController {
     }
     this.view.renderCalculator(this.model);
     if (cursorStart !== null) {
-<<<<<<< HEAD
-      const start = expressionRawPositionToDisplay(this.model.expression.value, cursorStart);
-      const end = expressionRawPositionToDisplay(this.model.expression.value, cursorEnd ?? cursorStart);
-      this.view.expression.setSelectionRange(start, end);
-=======
       const rawStart = Math.min(cursorStart, this.model.expression.value.length);
       const rawEnd = Math.min(cursorEnd ?? cursorStart, this.model.expression.value.length);
       const start = expressionRawPositionToDisplay(this.model.expression.value, rawStart);
       const end = expressionRawPositionToDisplay(this.model.expression.value, rawEnd);
       this.view.expression.setSelectionRange(start, end);
       this.expressionSelection = { start: rawStart, end: rawEnd };
->>>>>>> 73f1389 (release: publicar Calculadora v1.24.1)
     }
     this.persist();
   }
@@ -815,16 +768,10 @@ export class CalculatorController {
       else this.model.expression.clear();
       this.model.hasResult = false;
       start = end = this.model.expression.value.length;
-<<<<<<< HEAD
-    } else if (document.activeElement === this.view.expression && !this.view.expression.readOnly) {
-      start = expressionDisplayPositionToRaw(this.view.expression.value, this.view.expression.selectionStart ?? this.view.expression.value.length);
-      end = expressionDisplayPositionToRaw(this.view.expression.value, this.view.expression.selectionEnd ?? start);
-=======
     } else if (!this.view.expression.readOnly) {
       if (document.activeElement === this.view.expression) this.rememberExpressionSelection();
       start = Math.min(this.expressionSelection?.start ?? this.model.expression.value.length, this.model.expression.value.length);
       end = Math.min(this.expressionSelection?.end ?? start, this.model.expression.value.length);
->>>>>>> 73f1389 (release: publicar Calculadora v1.24.1)
     }
     const nextPosition = this.model.insert(value, start, end);
     this.updatePreview({ cursorStart: nextPosition });
@@ -844,16 +791,10 @@ export class CalculatorController {
     const input = this.view.expression;
     let start = this.model.expression.value.length;
     let end = start;
-<<<<<<< HEAD
-    if (document.activeElement === input && !input.readOnly) {
-      start = expressionDisplayPositionToRaw(input.value, input.selectionStart ?? input.value.length);
-      end = expressionDisplayPositionToRaw(input.value, input.selectionEnd ?? start);
-=======
     if (!input.readOnly) {
       if (document.activeElement === input) this.rememberExpressionSelection();
       start = Math.min(this.expressionSelection?.start ?? start, this.model.expression.value.length);
       end = Math.min(this.expressionSelection?.end ?? start, this.model.expression.value.length);
->>>>>>> 73f1389 (release: publicar Calculadora v1.24.1)
     }
     const next = this.model.backspace(start, end);
     this.updatePreview({ cursorStart: next });

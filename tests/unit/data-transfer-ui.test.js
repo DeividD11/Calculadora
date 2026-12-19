@@ -53,7 +53,7 @@ test('data-transfer service is injected into MVC controller and included in the 
   assert.match(worker, /DataTransferService\.js/);
   assert.match(worker, /transfer\.css/);
   assert.match(styles, /@import url\('\.\/transfer\.css'\)/);
-  assert.match(worker, /calculadora-static-v35/);
+  assert.match(worker, /calculadora-static-v36/);
 });
 
 test('imported preferences are whitelisted and never modify sync or credentials', async () => {

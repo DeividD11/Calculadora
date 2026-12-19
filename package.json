@@ -1,6 +1,6 @@
 {
   "name": "calculadora-web",
-  "version": "1.24.1",
+  "version": "1.24.2",
   "private": true,
   "description": "Calculadora científica con metadatos web, arranque temático, carga optimizada y calculadora móvil prioritaria.",
   "type": "module",

@@ -40,6 +40,6 @@ test('project styles, service worker cache and offline shell include the project
   assert.match(mainCss, /projects\.css/);
   assert.match(css, /@media\(max-width:560px\)/);
   assert.match(css, /var\(--surface\)/);
-  assert.match(worker, /calculadora-static-v35/);
+  assert.match(worker, /calculadora-static-v36/);
   for (const file of ['ProjectModel.js', 'ProjectService.js', 'ProjectView.js', 'projects.css']) assert.match(worker, new RegExp(file.replace('.', '\\.')));
 });

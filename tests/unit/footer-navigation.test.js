@@ -51,7 +51,7 @@ test('collapsed sidebar keeps its brand centered while the collapse control no l
 test('footer stylesheet is part of the service-worker shell and cache is bumped', async () => {
   const worker = await read('../../sw.js');
   const main = await read('../../src/styles/main.css');
-  assert.match(worker, /calculadora-static-v35/);
+  assert.match(worker, /calculadora-static-v36/);
   assert.match(worker, /\.\/src\/styles\/footer\.css/);
   assert.match(main, /@import '\.\/footer\.css';/);
 });

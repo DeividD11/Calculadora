@@ -1,11 +1,13 @@
 import { readdir, readFile } from 'node:fs/promises';
-import { join, relative, resolve } from 'node:path';
+import { extname, join, relative, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { logger, installProcessErrorLogging } from './lib/terminal-logger.mjs';
 
 installProcessErrorLogging('Verificación de sintaxis');
 const root = process.cwd();
 const checked = [];
+const sourceFiles = [];
+const sourceExtensions = new Set(['.js', '.mjs', '.ts', '.html', '.css', '.sql', '.json', '.webmanifest']);
 const requiredSelectors = [
   '#keypad', '#expression-input', '#result-output', '#account-modal', '#account-feedback', '#reset-modal',
   '#history-list', '#favorites-list', '#history-date-from', '#history-date-to', '#history-mode', '#history-tag',
@@ -49,16 +51,20 @@ const requiredSelectors = [
 async function walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
-    if (entry.isDirectory()) await walk(path);
-    else if (path.endsWith('.js') || path.endsWith('.mjs')) checked.push(path);
+    if (entry.isDirectory()) {
+      if (['.git', 'dist', 'node_modules', 'coverage'].includes(entry.name)) continue;
+      await walk(path);
+    } else {
+      const extension = extname(entry.name).toLowerCase();
+      if (extension === '.js' || extension === '.mjs') checked.push(path);
+      if (sourceExtensions.has(extension)) sourceFiles.push(path);
+    }
   }
 }
 
 try {
   logger.step('Iniciando comprobación de sintaxis JavaScript.');
-  await walk(resolve(root, 'src'));
-  await walk(resolve(root, 'tests'));
-  await walk(resolve(root, 'scripts'));
+  await walk(root);
   logger.info(`Archivos JavaScript encontrados: ${checked.length}.`);
   let failures = 0;
   for (const file of checked) {
@@ -70,8 +76,30 @@ try {
     } else logger.success(`Sintaxis correcta: ${relativePath}`);
   }
 
+  logger.step('Buscando marcadores de conflictos de Git en los archivos fuente.');
+  const conflictMarker = /^\s*(?:<{7}(?:\s|$)|={7,}\s*$|>{7}(?:\s|$))/m;
+  for (const file of sourceFiles) {
+    const content = await readFile(file, 'utf8');
+    if (conflictMarker.test(content)) {
+      failures += 1;
+      logger.error(`Marcador de conflicto de Git detectado en ${relative(root, file).replaceAll('\\', '/')}.`);
+    }
+  }
+  if (failures === 0) logger.success(`Sin marcadores de conflicto en ${sourceFiles.length} archivos de código y configuración.`);
+
   logger.step('Comprobando estructura HTML y selectores esenciales.');
   const html = await readFile(resolve(root, 'index.html'), 'utf8');
+  const idCounts = new Map();
+  for (const match of html.matchAll(/\bid=["']([^"']+)["']/g)) {
+    const id = match[1];
+    idCounts.set(id, (idCounts.get(id) || 0) + 1);
+  }
+  const duplicateIds = [...idCounts.entries()].filter(([, count]) => count > 1);
+  for (const [id, count] of duplicateIds) {
+    failures += 1;
+    logger.error(`ID HTML duplicado #${id}: aparece ${count} veces en index.html.`);
+  }
+  if (duplicateIds.length === 0) logger.success(`IDs HTML únicos: ${idCounts.size}.`);
   for (const selector of requiredSelectors) {
     const id = selector.slice(1);
     const count = (html.match(new RegExp(`id=["']${id}["']`, 'g')) || []).length;
@@ -92,7 +120,7 @@ try {
   if (failures) {
     logger.error(`La comprobación terminó con ${failures} error(es).`);
     process.exitCode = 1;
-  } else logger.success(`Sintaxis y ${requiredSelectors.length} selectores verificados correctamente (${checked.length} archivos).`);
+  } else logger.success(`Sintaxis, ${requiredSelectors.length} selectores e integridad HTML verificados correctamente (${checked.length} archivos JavaScript).`);
 } catch (error) {
   logger.error('La comprobación no pudo completarse.', error);
   process.exitCode = 1;

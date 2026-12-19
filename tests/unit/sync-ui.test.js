@@ -34,7 +34,7 @@ test('display actions, record actions, file picker and select chevron use consis
 
 test('service worker cache includes offline sync state and styles', async () => {
   const worker = await read('../../sw.js');
-  assert.match(worker, /calculadora-static-v35/);
+  assert.match(worker, /calculadora-static-v36/);
   assert.match(worker, /\.\/src\/models\/SyncStateModel\.js/);
   assert.match(worker, /\.\/src\/styles\/sync\.css/);
 });

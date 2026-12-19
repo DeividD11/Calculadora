@@ -56,7 +56,7 @@ test('PWA icons, social preview and theme initialization assets exist and are de
   assert.ok(manifest.icons.some((item) => item.sizes === '192x192' && item.type === 'image/png'));
   assert.ok(manifest.icons.some((item) => item.sizes === '512x512' && item.type === 'image/png'));
   assert.match(html, /rel="apple-touch-icon"/);
-  assert.match(worker, /calculadora-static-v35/);
+  assert.match(worker, /calculadora-static-v36/);
 });
 
 test('theme is resolved before first render and transitions begin only after startup', async () => {

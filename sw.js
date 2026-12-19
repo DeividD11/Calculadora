@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-const CACHE_NAME = 'calculadora-static-v6';
-=======
-const CACHE_NAME = 'calculadora-static-v35';
->>>>>>> 73f1389 (release: publicar Calculadora v1.24.1)
+const CACHE_NAME = 'calculadora-static-v36';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest', './public/icons/favicon.svg', './public/icons/icon-192.png', './public/icons/icon-512.png', './public/icons/apple-touch-icon.png', './public/icons/og-calculadora.png',
   './src/main.js', './src/utils/theme-init.js', './src/styles/navigation.css', './src/styles/footer.css', './src/styles/body.css', './src/utils/app-loading.js', './src/utils/legal-navigation.js', './src/utils/legal-theme.js',

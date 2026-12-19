@@ -33,6 +33,6 @@ test('project name and description fields use the project editor visual system',
 
 test('PWA cache includes favorite collection model and current cache revision', async () => {
   const worker = await read('../../sw.js');
-  assert.match(worker, /calculadora-static-v35/);
+  assert.match(worker, /calculadora-static-v36/);
   assert.match(worker, /FavoriteCollectionModel\.js/);
 });
