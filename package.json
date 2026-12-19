@@ -1,15 +1,17 @@
 {
   "name": "calculadora-web",
-  "version": "1.0.0",
+  "version": "1.24.1",
   "private": true,
-  "description": "Calculadora web científica con arquitectura MVC, GitHub Pages y sincronización opcional con Supabase.",
+  "description": "Calculadora científica con metadatos web, arranque temático, carga optimizada y calculadora móvil prioritaria.",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test tests/unit/*.test.js",
     "check": "node scripts/check.mjs",
-    "verify": "npm run check && npm test && npm run build"
+    "verify": "node scripts/verify.mjs"
   }
 }

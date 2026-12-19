@@ -1,13 +1,26 @@
 export class AuthenticationService {
   constructor(api) { this.api = api; }
-  async register(email, password, displayName = '') {
-    const result = await this.api.request('register', { email, password, displayName }, { publicRequest: true, allowRefresh: false });
+  async register(email, password, displayName = '', consent = {}) {
+    const result = await this.api.request('register', { email, password, displayName, ...consent }, { publicRequest: true, allowRefresh: false });
     if (result.session) this.api.saveSession(result.session);
     return result.user;
   }
-  async login(email, password) {
-    const result = await this.api.request('login', { email, password }, { publicRequest: true, allowRefresh: false });
-    this.api.saveSession(result.session);
+  async login(email, password, { rememberMe = false } = {}) {
+    const result = await this.api.request('login', { email, password, rememberMe }, { publicRequest: true, allowRefresh: false });
+    if (result.session) this.api.saveSession(result.session, rememberMe);
+    return result.requiresTwoFactor ? result : result.user;
+  }
+  async requestLoginCode(email) {
+    return this.api.request('login', { action: 'request-email-code', email }, { publicRequest: true, allowRefresh: false });
+  }
+  async verifyLoginCode(email, code, { rememberMe = false } = {}) {
+    const result = await this.api.request('login', { action: 'verify-email-code', email, code, rememberMe }, { publicRequest: true, allowRefresh: false });
+    if (result.session) this.api.saveSession(result.session, rememberMe);
+    return result.requiresTwoFactor ? result : result.user;
+  }
+  async verifyTwoFactorLogin(challengeToken, code) {
+    const result = await this.api.request('login', { action: 'verify-totp-login', challengeToken, code }, { publicRequest: true, allowRefresh: false });
+    if (result.session) this.api.saveSession(result.session, result.session.rememberMe === true);
     return result.user;
   }
   async restore() {

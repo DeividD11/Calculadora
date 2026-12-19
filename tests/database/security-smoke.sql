@@ -9,7 +9,9 @@ BEGIN
   FOREACH table_name IN ARRAY ARRAY[
     'app_users', 'user_sessions', 'calculation_history',
     'favorite_calculations', 'user_preferences',
-    'password_reset_tokens', 'app_rate_limits'
+    'password_reset_tokens', 'app_rate_limits', 'email_change_tokens',
+    'math_templates', 'saved_graphs', 'saved_analyses', 'saved_projects',
+    'saved_favorite_collections'
   ] LOOP
     relation_oid := to_regclass('public.' || table_name);
     IF relation_oid IS NULL THEN

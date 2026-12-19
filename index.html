@@ -3,31 +3,98 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f3f5f8">
-  <meta name="description" content="Calculadora web moderna, científica y precisa, con historial local y sincronización opcional.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#eef2f7">
+  <meta name="application-name" content="Calculadora">
+  <meta name="description" content="Calculadora científica y de uso diario con conversiones, finanzas, estadística, gráficos, proyectos, historial y sincronización opcional sin complicaciones.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://pelanbadatwmwsutssjh.supabase.co; font-src 'self'; connect-src 'self' https://pelanbadatwmwsutssjh.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-  <title>Calculadora — Precisa y sencilla</title>
+  <title>Calculadora — Operaciones, análisis y proyectos</title>
+  <link rel="canonical" href="https://deividd11.github.io/Calculadora/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Calculadora">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="Calculadora — Operaciones, análisis y proyectos">
+  <meta property="og:description" content="Calculadora científica y de uso diario con conversiones, finanzas, estadística, gráficos, proyectos, historial y sincronización opcional sin complicaciones.">
+  <meta property="og:url" content="https://deividd11.github.io/Calculadora/">
+  <meta property="og:image" content="https://deividd11.github.io/Calculadora/public/icons/og-calculadora.png">
+  <meta property="og:image:secure_url" content="https://deividd11.github.io/Calculadora/public/icons/og-calculadora.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Calculadora: herramienta científica, análisis y organización de cálculos">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora — Operaciones, análisis y proyectos">
+  <meta name="twitter:description" content="Calculadora científica y de uso diario con conversiones, finanzas, estadística, gráficos, proyectos, historial y sincronización opcional sin complicaciones.">
+  <meta name="twitter:image" content="https://deividd11.github.io/Calculadora/public/icons/og-calculadora.png">
   <link rel="icon" type="image/svg+xml" href="./public/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./public/icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./public/icons/icon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./public/icons/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://pelanbadatwmwsutssjh.supabase.co" crossorigin>
+  <link rel="dns-prefetch" href="https://pelanbadatwmwsutssjh.supabase.co">
+  <link rel="modulepreload" href="./src/main.js">
+  <link rel="preload" as="style" href="./src/styles/variables.css" fetchpriority="high">
+  <link rel="preload" as="style" href="./src/styles/layout.css" fetchpriority="high">
+  <link rel="preload" as="script" href="./src/utils/theme-init.js" fetchpriority="high">
+  <script src="./src/utils/theme-init.js"></script>
+  <link rel="preload" as="style" href="./src/styles/main.css" fetchpriority="high">
   <link rel="stylesheet" href="./src/styles/main.css">
   <script type="module" src="./src/main.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+  <div class="app-loading" id="app-loading" role="status" aria-live="polite"><div class="app-loading-card"><span class="app-loading-mark" aria-hidden="true">ƒ</span><span class="app-loading-spinner" aria-hidden="true"></span><strong id="app-loading-title">Preparando Calculadora</strong><p id="app-loading-message">Cargando tus datos y preferencias…</p><button class="button button-secondary button-small" id="app-loading-reload" type="button" hidden>Recargar aplicación</button></div></div>
   <div class="app-shell">
     <aside class="sidebar" id="primary-sidebar" aria-label="Navegación principal">
-      <a class="brand" href="#calculadora" aria-label="Inicio de Calculadora">
-        <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 5H6l8 7-8 7h12"/></svg></span>
-        <span class="brand-name">Calculadora<span class="brand-dot">.</span></span>
-      </a>
-      <nav class="primary-nav">
-        <button class="nav-item is-active" type="button" data-view="calculator" aria-current="page"><span class="nav-icon">▦</span><span>Calculadora</span></button>
-        <button class="nav-item" type="button" data-view="history"><span class="nav-icon">◷</span><span>Historial</span><span class="nav-count" id="history-count">0</span></button>
-        <button class="nav-item" type="button" data-view="favorites"><span class="nav-icon">☆</span><span>Favoritos</span></button>
-        <button class="nav-item" type="button" data-view="settings"><span class="nav-icon">⚙</span><span>Preferencias</span></button>
+      <div class="sidebar-head">
+        <a class="brand" href="./index.html?view=calculator" data-view="calculator" aria-label="Inicio de Calculadora">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 5H6l8 7-8 7h12"/></svg></span>
+          <span class="brand-name">Calculadora<span class="brand-dot">.</span></span>
+        </a>
+        <button type="button" class="sidebar-collapse-button icon-button" id="sidebar-collapse" aria-label="Contraer menú lateral" aria-expanded="true" title="Contraer menú lateral"><span aria-hidden="true">«</span></button>
+      </div>
+      <div class="workspace-context" aria-label="Espacio de trabajo actual"><span class="workspace-icon" aria-hidden="true">⌂</span><span><strong>Espacio personal</strong><small>Calculadora</small></span><span class="workspace-status is-guest" id="workspace-status" role="img" aria-label="Sin sesión iniciada" title="Sin sesión iniciada">●</span></div>
+      <nav class="primary-nav" aria-label="Navegación principal">
+        <section class="nav-group" data-nav-group="calculo">
+          <button class="nav-group-toggle" type="button" data-nav-group-toggle="calculo" aria-expanded="true"><span>CÁLCULO</span><span class="nav-group-chevron" aria-hidden="true">⌄</span></button>
+          <div class="nav-group-items" data-nav-group-items="calculo">
+            <a class="nav-item is-active" href="./index.html?view=calculator" data-view="calculator" title="Calculadora" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Calculadora</span></a>
+            <a class="nav-item" href="./index.html?view=solver" data-view="solver" title="Solucionador paso a paso"><span class="nav-icon" aria-hidden="true">∑</span><span class="nav-label">Solucionador</span></a>
+          </div>
+        </section>
+        <section class="nav-group" data-nav-group="analisis">
+          <button class="nav-group-toggle" type="button" data-nav-group-toggle="analisis" aria-expanded="true"><span>ANÁLISIS</span><span class="nav-group-chevron" aria-hidden="true">⌄</span></button>
+          <div class="nav-group-items" data-nav-group-items="analisis">
+            <a class="nav-item" href="./index.html?view=graph" data-view="graph" title="Modo gráfico"><span class="nav-icon" aria-hidden="true">⌁</span><span class="nav-label">Modo gráfico</span></a>
+            <a class="nav-item" href="./index.html?view=statistics" data-view="statistics" title="Estadística"><span class="nav-icon" aria-hidden="true">σ</span><span class="nav-label">Estadística</span></a>
+            <a class="nav-item" href="./index.html?view=finances" data-view="finances" title="Finanzas y compras"><span class="nav-icon" aria-hidden="true">＄</span><span class="nav-label">Finanzas y compras</span></a>
+            <a class="nav-item" href="./index.html?view=conversions" data-view="conversions" title="Conversiones"><span class="nav-icon" aria-hidden="true">↔</span><span class="nav-label">Conversiones</span></a>
+          </div>
+        </section>
+        <section class="nav-group" data-nav-group="organizacion">
+          <button class="nav-group-toggle" type="button" data-nav-group-toggle="organizacion" aria-expanded="true"><span>ORGANIZACIÓN</span><span class="nav-group-chevron" aria-hidden="true">⌄</span></button>
+          <div class="nav-group-items" data-nav-group-items="organizacion">
+            <a class="nav-item" href="./index.html?view=projects" data-view="projects" title="Proyectos"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Proyectos</span><span class="nav-count" id="projects-count">0</span></a>
+            <a class="nav-item" href="./index.html?view=templates" data-view="templates" title="Plantillas"><span class="nav-icon" aria-hidden="true">ƒ</span><span class="nav-label">Plantillas</span></a>
+            <a class="nav-item" href="./index.html?view=history" data-view="history" title="Historial"><span class="nav-icon" aria-hidden="true">◷</span><span class="nav-label">Historial</span><span class="nav-count" id="history-count">0</span></a>
+            <a class="nav-item" href="./index.html?view=favorites" data-view="favorites" title="Favoritos"><span class="nav-icon" aria-hidden="true">☆</span><span class="nav-label">Favoritos</span></a>
+          </div>
+        </section>
+        <section class="nav-group" data-nav-group="cuenta">
+          <button class="nav-group-toggle" type="button" data-nav-group-toggle="cuenta" aria-expanded="true"><span>CUENTA</span><span class="nav-group-chevron" aria-hidden="true">⌄</span></button>
+          <div class="nav-group-items" data-nav-group-items="cuenta">
+            <a class="nav-item" href="./index.html?view=privacy" data-view="privacy" title="Mis datos"><span class="nav-icon" aria-hidden="true">◈</span><span class="nav-label">Mis datos</span></a>
+          </div>
+        </section>
       </nav>
       <div class="sidebar-bottom">
-        <div class="local-status"><span class="status-dot"></span><span>Disponible sin conexión</span></div>
-        <button class="account-card" type="button" id="open-account">
+        <a class="sidebar-help-link sidebar-settings-link" href="./index.html?view=settings" data-view="settings" title="Preferencias"><span aria-hidden="true">⚙</span><span>Preferencias</span></a>
+        <div class="local-status is-guest" id="local-status" data-session-state="guest"><span class="status-dot" aria-hidden="true"></span><span id="local-status-label">Sin sesión iniciada</span></div>
+        <a class="sidebar-help-link" href="https://github.com/DeividD11/Calculadora/blob/main/README.md" target="_blank" rel="noopener noreferrer" title="Centro de ayuda y documentación"><span aria-hidden="true">ⓘ</span><span>Centro de ayuda</span></a>
+        <button class="account-card" type="button" id="open-account" title="Cuenta y sincronización">
           <span class="avatar" id="account-avatar"><img id="account-avatar-image" alt="" hidden><span id="account-avatar-initial">G</span></span>
           <span class="account-copy"><strong id="account-label">Modo invitado</strong><small id="account-subtitle">Datos en este dispositivo</small></span>
           <span class="account-arrow">↗</span>
@@ -36,26 +103,43 @@
     </aside>
     <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Cerrar navegación" hidden></button>
 
-    <main class="main-content">
+    <main class="main-content" id="main-content" tabindex="-1" aria-label="Contenido principal de Calculadora">
       <header class="topbar">
-        <button class="mobile-brand" id="mobile-brand" type="button" aria-label="Volver a la calculadora"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 5H6l8 7-8 7h12"/></svg></span><strong>Calculadora<span class="brand-dot">.</span></strong></button>
-        <div class="topbar-context"><span class="eyebrow">HERRAMIENTA DE CÁLCULO</span><span class="context-title" id="page-title">Calculadora</span></div>
+        <div class="topbar-leading">
+          <button class="mobile-menu-button icon-button" id="mobile-menu" type="button" aria-label="Abrir navegación" aria-controls="primary-sidebar" aria-expanded="false">☰</button>
+          <a class="mobile-brand" id="mobile-brand" href="./index.html?view=calculator" data-view="calculator" aria-label="Inicio de Calculadora"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 5H6l8 7-8 7h12"/></svg></span><strong>Calculadora<span class="brand-dot">.</span></strong></a>
+          <nav class="breadcrumbs" aria-label="Ruta de navegación"><a href="./index.html?view=calculator" data-view="calculator">Inicio</a><span aria-hidden="true">/</span><span id="breadcrumb-group">Cálculo</span><span aria-hidden="true">/</span><strong id="page-title">Calculadora</strong></nav>
+        </div>
+        <div class="topbar-center">
+          <button type="button" class="global-search-trigger" id="global-search-open" aria-haspopup="dialog" aria-controls="global-search-modal"><span aria-hidden="true">⌕</span><span>Buscar en Calculadora…</span><kbd>Ctrl K</kbd></button>
+        </div>
         <div class="topbar-actions">
           <div class="mode-switch" id="mode-switch" role="group" aria-label="Modo de calculadora">
             <button type="button" class="mode-button is-selected" data-mode="standard" aria-pressed="true">Estándar</button>
             <button type="button" class="mode-button" data-mode="scientific" aria-pressed="false">Científica</button>
           </div>
+          
+          <details class="quick-create-menu" id="quick-create-menu">
+            <summary class="button button-primary"><span class="quick-create-icon" aria-hidden="true">＋</span><span>Crear</span></summary>
+            <div class="topbar-popover quick-create-popover"><strong>Crear rápidamente</strong><button type="button" data-quick-create="project">＋ Nuevo proyecto</button><button type="button" data-quick-create="template">ƒ Nueva plantilla</button><button type="button" data-quick-create="calculation">▦ Nuevo cálculo</button></div>
+          </details>
+          <details class="notifications-menu" id="notifications-menu">
+            <summary class="icon-button notification-trigger" aria-label="Centro de notificaciones" title="Centro de notificaciones"><span aria-hidden="true">♧</span><span class="notification-dot" id="notification-dot" hidden></span><span class="notification-count" id="notification-count" hidden>0</span></summary>
+            <div class="topbar-popover notifications-popover"><div class="popover-heading"><strong>Notificaciones</strong><button type="button" class="text-action" id="notifications-mark-read" disabled>Marcar todas como leídas</button></div><div class="notification-list" id="notification-items"><p class="notification-empty">No hay notificaciones sin leer.</p></div></div>
+          </details>
           <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar tema" title="Cambiar tema">◐</button>
-          <button class="mobile-menu-button icon-button" id="mobile-menu" type="button" aria-label="Abrir navegación" aria-controls="primary-sidebar" aria-expanded="false">☰</button>
+          <details class="user-menu" id="user-menu">
+            <summary aria-label="Abrir menú de usuario" title="Abrir menú de usuario"><span class="avatar user-menu-avatar" id="header-avatar"><img id="header-avatar-image" alt="" hidden><span id="header-avatar-initial">G</span></span><span class="user-menu-copy"><strong id="header-user-name">Modo invitado</strong><small id="header-user-email">Sesión local</small></span><span class="user-menu-chevron" aria-hidden="true"></span></summary>
+            <div class="topbar-popover user-menu-popover"><div class="user-menu-identity"><strong id="user-menu-name">Modo invitado</strong><small id="user-menu-email">Datos en este dispositivo</small></div><button type="button" data-user-menu-action="profile">Mi perfil y cuenta</button><button type="button" data-user-menu-action="preferences">Preferencias</button><button type="button" data-user-menu-action="theme">Cambiar a tema oscuro/claro</button><div class="popover-separator"></div><button type="button" class="user-menu-logout" data-user-menu-action="logout">Cerrar sesión</button></div>
+          </details>
         </div>
       </header>
-
       <div class="content-area">
-        <section class="view-panel" id="view-calculator" data-view-panel="calculator">
+        <section class="view-panel" id="view-calculator" data-view-panel="calculator" aria-labelledby="view-title-calculator">
           <div class="calculator-layout">
             <section class="calculator-card surface" aria-label="Calculadora">
               <div class="calculator-card-header">
-                <div><span class="section-kicker">ESPACIO DE CÁLCULO</span><h1>Calculadora</h1></div>
+                <div><span class="section-kicker">ESPACIO DE CÁLCULO</span><h1 id="view-title-calculator">Calculadora</h1></div>
                 <div class="angle-control" id="angle-control" hidden>
                   <button type="button" class="angle-button is-active" data-angle="DEG" aria-pressed="true">DEG</button>
                   <button type="button" class="angle-button" data-angle="RAD" aria-pressed="false">RAD</button>
@@ -65,10 +149,14 @@
               <div class="display-panel" aria-live="polite" aria-atomic="false">
                 <div class="display-meta"><span id="display-mode">ESTÁNDAR</span><span class="memory-indicator" id="memory-indicator" hidden>MEMORIA ACTIVA</span></div>
                 <label class="sr-only" for="expression-input">Expresión matemática</label>
+<<<<<<< HEAD
                 <input id="expression-input" class="expression-input" type="text" inputmode="none" readonly autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Empieza a calcular" aria-describedby="expression-hint">
+=======
+                <input id="expression-input" class="expression-input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Empieza a calcular" aria-describedby="expression-hint">
+>>>>>>> 73f1389 (release: publicar Calculadora v1.24.1)
                 <p id="expression-hint" class="display-hint">Escribe una operación o utiliza el teclado</p>
                 <div class="result-row"><span class="result-equals">=</span><output id="result-output" class="result-output">0</output></div>
-                <div class="display-footer"><span id="result-status">Resultado listo</span><button id="copy-result" class="copy-button" type="button" disabled>Copiar resultado <span aria-hidden="true">⧉</span></button></div>
+                <div class="display-footer"><span id="result-status">Resultado listo</span><span class="display-footer-actions"><button id="add-current-to-project" class="copy-button" type="button" disabled>Añadir a proyecto <span aria-hidden="true">＋</span></button><button id="share-result" class="copy-button" type="button" disabled>Compartir <span aria-hidden="true">↗</span></button><button id="copy-result" class="copy-button" type="button" disabled>Copiar resultado <span aria-hidden="true">⧉</span></button></span></div>
               </div>
 
               <div class="memory-row" aria-label="Funciones de memoria">
@@ -137,10 +225,16 @@
             </section>
 
             <aside class="right-rail">
-              <section class="surface rail-card">
-                <div class="rail-heading"><div><span class="section-kicker">ACTIVIDAD RECIENTE</span><h2>Últimos cálculos</h2></div><button type="button" class="text-action" data-view="history">Ver todo</button></div>
-                <div id="recent-history" class="recent-list"><div class="empty-inline">Todavía no hay operaciones guardadas.</div></div>
-              </section>
+              <details class="surface rail-card recent-activity-card" id="recent-activity-card" open>
+                <summary class="rail-heading" aria-label="Mostrar u ocultar actividad reciente">
+                  <div><span class="section-kicker">ACTIVIDAD RECIENTE</span><h2>Últimos registros</h2><small class="recent-activity-hint">Consulta los cálculos guardados más recientes.</small></div>
+                  <span class="recent-activity-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="recent-activity-content">
+                  <div id="recent-history" aria-live="polite" aria-relevant="additions text" class="recent-list"><div class="empty-inline">Aún no hay actividad guardada.</div></div>
+                  <a class="text-action recent-activity-all" href="./index.html?view=history" data-view="history">Ver historial completo <span aria-hidden="true">→</span></a>
+                </div>
+              </details>
               <section class="surface rail-card info-card">
                 <div class="info-icon">⌁</div><h2>Cálculos con precisión</h2>
                 <p>Las operaciones decimales habituales conservan precisión exacta. Las funciones científicas trascendentes utilizan la precisión de coma flotante del motor matemático del navegador.</p>
@@ -150,95 +244,493 @@
           </div>
         </section>
 
-        <section class="view-panel" id="view-history" data-view-panel="history" hidden>
-          <div class="page-heading"><div><span class="section-kicker">TUS OPERACIONES</span><h1>Historial</h1><p>Revisa, recupera y organiza tus cálculos recientes.</p></div><button class="button button-secondary" id="clear-history" type="button">Limpiar historial</button></div>
-          <div class="surface data-card"><div class="toolbar"><label class="search-field"><span>⌕</span><input type="search" id="history-search" placeholder="Buscar expresión o resultado…"></label><select id="history-filter" aria-label="Filtrar historial"><option value="all">Todas las operaciones</option><option value="favorites">Solo favoritas</option><option value="today">Hoy</option><option value="week">Últimos 7 días</option></select></div><div id="history-list" class="record-list"><div class="empty-state"><span class="empty-icon">◷</span><strong>Tu historial aparecerá aquí</strong><p>Las operaciones que calcules se pueden guardar y recuperar en cualquier momento.</p></div></div></div>
+        <section class="view-panel" id="view-conversions" data-view-panel="conversions" hidden aria-labelledby="view-title-conversions">
+          <div class="page-heading conversion-page-heading">
+            <div><span class="section-kicker">MEDICIÓN Y EQUIVALENCIAS</span><h1 id="view-title-conversions">Centro de conversiones</h1><p>Convierte unidades de uso cotidiano, académico y profesional con resultados precisos.</p></div>
+          </div>
+          <div class="conversion-category-grid" id="conversion-categories" aria-label="Categorías de conversión"></div>
+          <section class="surface conversion-workspace" aria-labelledby="conversion-workspace-title">
+            <div class="conversion-workspace-heading">
+              <div><span class="section-kicker" id="conversion-category-kicker">LONGITUD</span><h2 id="conversion-workspace-title">Convertir longitud</h2><p id="conversion-category-description">Distancias y dimensiones.</p></div>
+              <span class="conversion-offline-label"><span class="status-dot"></span> Cálculo local</span>
+            </div>
+            <div class="conversion-fields">
+              <div class="conversion-input-group">
+                <label class="field-label" for="conversion-amount">Cantidad</label>
+                <input id="conversion-amount" class="conversion-amount" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="Introduce una cantidad" aria-describedby="conversion-input-help">
+                <p class="field-note" id="conversion-input-help">Puedes escribir decimales con punto o coma.</p>
+              </div>
+              <div class="conversion-unit-group">
+                <label class="field-label" for="conversion-from">Desde</label>
+                <select id="conversion-from" aria-label="Unidad de origen"></select>
+              </div>
+              <div class="conversion-swap-slot">
+                <button type="button" id="conversion-swap" class="conversion-swap" aria-label="Intercambiar unidades" title="Intercambiar unidades">⇄</button>
+              </div>
+              <div class="conversion-unit-group">
+                <label class="field-label" for="conversion-to">Hasta</label>
+                <select id="conversion-to" aria-label="Unidad de destino"></select>
+              </div>
+            </div>
+            <div class="conversion-result" aria-live="polite" aria-atomic="true">
+              <div class="conversion-result-heading"><span class="section-kicker">RESULTADO</span><span class="conversion-result-status" id="conversion-result-status">Esperando una cantidad</span></div>
+              <div class="conversion-result-value" id="conversion-result-value">—</div>
+              <p class="conversion-result-summary" id="conversion-result-summary">Introduce una cantidad para ver su equivalencia.</p>
+              <div class="conversion-result-actions">
+                <button type="button" class="button button-secondary" id="conversion-copy" disabled>Copiar resultado <span aria-hidden="true">⧉</span></button>
+              </div>
+            </div>
+            <p class="conversion-error" id="conversion-error" role="status" aria-live="polite" hidden></p>
+          </section>
+          <section class="surface conversion-recent-card">
+            <div class="conversion-recent-heading"><div><span class="section-kicker">ACTIVIDAD</span><h2>Conversiones recientes</h2><p>Recupera una conversión anterior con un toque.</p></div><button type="button" class="text-action" data-view="history">Ver historial completo →</button></div>
+            <div class="conversion-recent-list" id="conversion-recent-list"><div class="empty-inline">Tus conversiones recientes aparecerán aquí.</div></div>
+          </section>
+          <p class="conversion-footnote">Las conversiones de unidades se calculan en este dispositivo y funcionan sin conexión. Los resultados recientes se guardan junto con tu historial.</p>
         </section>
 
-        <section class="view-panel" id="view-favorites" data-view-panel="favorites" hidden>
-          <div class="page-heading"><div><span class="section-kicker">ACCESO RÁPIDO</span><h1>Favoritos</h1><p>Guarda las expresiones que utilizas con frecuencia.</p></div></div>
-          <div class="surface data-card"><div id="favorites-list" class="record-list"><div class="empty-state"><span class="empty-icon">☆</span><strong>Aún no tienes favoritos</strong><p>Guarda cualquier expresión desde la calculadora para encontrarla aquí.</p></div></div></div>
+        <section class="view-panel" id="view-finances" data-view-panel="finances" hidden aria-labelledby="view-title-finances">
+          <div class="page-heading finance-page-heading">
+            <div><span class="section-kicker">DECISIONES Y PROYECCIONES</span><h1 id="view-title-finances">Finanzas y compras</h1><p>Calcula precios, descuentos, financiación y metas de ahorro con supuestos que puedes modificar.</p></div>
+          </div>
+          <div class="finance-area-tabs" id="finance-area-tabs" role="group" aria-label="Áreas de finanzas y compras"></div>
+          <div class="finance-layout">
+            <aside class="surface finance-tool-panel" aria-label="Herramientas disponibles">
+              <div class="finance-tool-panel-heading"><span class="section-kicker">HERRAMIENTAS</span><strong>Elige qué necesitas calcular</strong></div>
+              <div class="finance-tool-list" id="finance-tool-list"></div>
+            </aside>
+            <div class="finance-main-column">
+              <section class="surface finance-workspace" id="finance-form-container" aria-label="Datos de la herramienta financiera"></section>
+              <section id="finance-result" aria-live="polite" aria-atomic="true"><div class="surface finance-result-empty"><span aria-hidden="true">∑</span><strong>Resultado de la herramienta</strong><p>Completa los campos para obtener el resultado.</p></div></section>
+            </div>
+          </div>
+          <p class="finance-disclaimer">Los cálculos son estimaciones matemáticas y dependen de los datos que introduzcas. Los impuestos y tasas son configurables: la aplicación no determina obligaciones legales, no consulta ofertas financieras y no garantiza rendimientos. Las monedas solo identifican la unidad monetaria; no se convierten entre sí.</p>
         </section>
 
-        <section class="view-panel" id="view-settings" data-view-panel="settings" hidden>
-          <div class="page-heading"><div><span class="section-kicker">PERSONALIZACIÓN</span><h1>Preferencias</h1><p>Configura la apariencia y el comportamiento de tu calculadora.</p></div></div>
+        <section class="view-panel" id="view-templates" data-view-panel="templates" hidden aria-labelledby="view-title-templates">
+          <div class="page-heading template-page-heading"><div><span class="section-kicker">FÓRMULAS REUTILIZABLES</span><h1 id="view-title-templates">Plantillas matemáticas</h1><p>Convierte fórmulas frecuentes en herramientas con campos, unidades y valores predeterminados.</p></div><div class="template-page-actions"><button class="button button-secondary" id="import-template" type="button">Importar enlace</button><button class="button button-primary" id="create-template" type="button">＋ Crear plantilla</button></div></div>
+          <div class="template-toolbar surface"><label class="search-field"><span>⌕</span><input type="search" id="template-search" placeholder="Buscar plantillas, variables o fórmulas…" autocomplete="off"></label><label class="template-category-filter-field" aria-label="Categoría de plantillas"><span class="sr-only">Filtrar plantillas por categoría</span><select id="template-category-filter" aria-label="Filtrar plantillas por categoría"><option value="all">Todas las categorías</option></select></label></div>
+          <div id="templates-list" aria-live="polite" aria-relevant="additions text" class="template-grid"><div class="empty-state template-empty"><span class="empty-icon">ƒ(x)</span><strong>Aún no hay plantillas</strong><p>Crea una fórmula con variables para reutilizar cálculos sin volver a escribirlos.</p></div></div>
+          <p class="template-footnote">Las fórmulas se evalúan con el motor matemático integrado. Los valores de cada ejecución se conservan en el historial; las plantillas permanecen separadas de los favoritos de expresiones.</p>
+        </section>
+
+
+        <section class="view-panel" id="view-graph" data-view-panel="graph" hidden aria-labelledby="view-title-graph">
+          <div class="page-heading graph-page-heading"><div><span class="section-kicker">VISUALIZACIÓN MATEMÁTICA</span><h1 id="view-title-graph">Modo gráfico</h1><p>Representa funciones, compara curvas y explora raíces, intersecciones y coordenadas.</p></div></div>
+          <div class="graph-layout">
+            <section class="surface graph-workspace">
+              <div class="graph-section-heading"><span class="graph-icon">⌁</span><div><h2>Funciones</h2><p>Escribe expresiones en términos de x. Puedes usar las funciones científicas de la calculadora.</p></div></div>
+              <form id="graph-form" class="graph-form">
+                <label class="graph-function-field"><span class="graph-series-dot graph-series-f"></span><span class="graph-function-name">f(x)</span><input id="graph-function-f" type="text" maxlength="256" autocomplete="off" spellcheck="false" value="x^2 - 4" aria-label="Expresión de f de x" placeholder="x^2 - 4"></label>
+                <label class="graph-function-field"><span class="graph-series-dot graph-series-g"></span><span class="graph-function-name">g(x)</span><input id="graph-function-g" type="text" maxlength="256" autocomplete="off" spellcheck="false" aria-label="Expresión de g de x" placeholder="2x"></label>
+                <label class="graph-function-field"><span class="graph-series-dot graph-series-h"></span><span class="graph-function-name">h(x)</span><input id="graph-function-h" type="text" maxlength="256" autocomplete="off" spellcheck="false" aria-label="Expresión de h de x" placeholder="sin(x)"></label>
+                <div class="graph-axis-heading"><div><h3>Intervalo y escala</h3><p>Controla la ventana visible en el plano cartesiano.</p></div></div>
+                <label class="graph-angle-field"><span>Unidad angular para funciones trigonométricas</span><select id="graph-angle-mode"><option value="DEG">Grados (DEG)</option><option value="RAD">Radianes (RAD)</option></select></label>
+                <div class="graph-range-grid">
+                  <label><span>X mínimo</span><input id="graph-x-min" type="number" step="any" value="-10" required></label>
+                  <label><span>X máximo</span><input id="graph-x-max" type="number" step="any" value="10" required></label>
+                  <label><span>Y mínimo</span><input id="graph-y-min" type="number" step="any" value="-10" required></label>
+                  <label><span>Y máximo</span><input id="graph-y-max" type="number" step="any" value="10" required></label>
+                </div>
+                <label class="graph-auto-y"><input id="graph-auto-y" type="checkbox" checked><span><strong>Ajustar eje Y automáticamente</strong><small>Encuentra una escala vertical adecuada para las funciones visibles.</small></span></label>
+                <div class="graph-form-actions"><button class="button button-primary" type="submit">Graficar funciones <span aria-hidden="true">→</span></button><button class="button button-secondary" id="graph-save" type="button" disabled>Guardar gráfica</button></div>
+                <p class="graph-field-note">Admite las operaciones y funciones científicas integradas. Las expresiones se evalúan localmente; no se ejecuta código introducido por el usuario.</p>
+              </form>
+              <p id="graph-status" class="graph-status" role="status" aria-live="polite">Introduce una o varias funciones y pulsa «Graficar funciones».</p>
+            </section>
+            <aside class="surface graph-saved-card"><div class="graph-saved-heading"><div><span class="section-kicker">TU COLECCIÓN</span><h2>Gráficas guardadas</h2><p>Vuelve a abrir tus funciones y rangos favoritos.</p></div><span class="graph-saved-count" id="graph-saved-count">0</span></div><div id="saved-graphs-list" aria-live="polite" aria-relevant="additions text" class="saved-graphs-list"><div class="graph-empty-state"><strong>Aún no guardas gráficas</strong><p>Guarda una gráfica para reutilizarla después.</p></div></div></aside>
+          </div>
+          <section class="surface graph-chart-panel" id="graph-chart-panel">
+            <div class="graph-chart-heading"><div><span class="section-kicker">PLANO CARTESIANO</span><h2>Representación de funciones</h2><p>Arrastra para desplazar la vista y utiliza la rueda o los controles para acercar y alejar.</p></div><div class="graph-chart-actions"><button class="small-icon-button" id="graph-zoom-out" type="button" aria-label="Alejar" title="Alejar">−</button><button class="small-icon-button" id="graph-zoom-in" type="button" aria-label="Acercar" title="Acercar">＋</button><button class="button button-secondary" id="graph-reset-view" type="button">Restablecer vista</button></div></div>
+            <div class="graph-legend" id="graph-legend"><span><i class="graph-series-dot graph-series-f"></i>f(x)</span><span><i class="graph-series-dot graph-series-g"></i>g(x)</span><span><i class="graph-series-dot graph-series-h"></i>h(x)</span></div>
+            <div class="graph-canvas-wrap"><canvas id="graph-canvas" role="img" aria-label="Gráfica de las funciones introducidas. Usa el cursor para consultar coordenadas." tabindex="0"></canvas><div class="graph-canvas-empty" id="graph-canvas-empty"><span>⌁</span><strong>Tu gráfica aparecerá aquí</strong><p>Introduce al menos una función para explorarla en el plano cartesiano.</p></div></div>
+            <div id="graph-coordinate-readout" class="graph-coordinate-readout" aria-live="polite">Mueve el cursor sobre la gráfica para consultar coordenadas.</div>
+          </section>
+          <div class="graph-analysis-grid">
+            <section class="surface graph-analysis-card"><div class="graph-analysis-heading"><span class="graph-analysis-icon">0</span><div><h2>Raíces aproximadas</h2><p>Puntos donde una función cruza o toca el eje X.</p></div></div><div id="graph-roots"><p class="graph-empty-inline">Genera una gráfica para identificar raíces.</p></div></section>
+            <section class="surface graph-analysis-card"><div class="graph-analysis-heading"><span class="graph-analysis-icon">∩</span><div><h2>Intersecciones</h2><p>Puntos de encuentro entre las funciones visibles.</p></div></div><div id="graph-intersections"><p class="graph-empty-inline">Las intersecciones aparecerán aquí.</p></div></section>
+          </div>
+          <details class="surface graph-table-card" id="graph-table-details"><summary><span><strong>Tabla de valores</strong><small>Consulta pares ordenados en puntos del intervalo.</small></span><span aria-hidden="true">⌄</span></summary><div id="graph-table-container"><p class="graph-empty-inline">La tabla de valores se generará al graficar.</p></div></details>
+          <p class="graph-disclaimer">Las raíces e intersecciones se calculan numéricamente mediante muestreo y refinamiento. Son aproximaciones dentro del intervalo visible: una discontinuidad o una raíz muy estrecha puede no detectarse. Comprueba los puntos antes de utilizarlos en trabajos de precisión.</p>
+        </section>
+
+        <section class="view-panel" id="view-statistics" data-view-panel="statistics" hidden aria-labelledby="view-title-statistics">
+          <div class="page-heading statistics-page-heading"><div><span class="section-kicker">ANÁLISIS CUANTITATIVO</span><h1 id="view-title-statistics">Estadística</h1><p>Resume conjuntos de datos, estudia distribuciones, ajusta modelos lineales y compara muestras.</p></div><button class="button button-secondary" id="statistics-save" type="button" disabled>Guardar análisis</button></div>
+          <div class="statistics-layout">
+            <div class="statistics-main-column">
+              <section class="surface statistics-workspace">
+                <div class="statistics-workspace-heading"><span class="statistics-icon">σ</span><div><h2>Conjunto de datos</h2><p>Pega valores numéricos separados por espacios, punto y coma o saltos de línea. Admite punto o coma decimal.</p></div></div>
+                <label class="statistics-field" for="statistics-values"><span>Datos principales · conjunto A</span><textarea id="statistics-values" rows="5" maxlength="100000" placeholder="12; 15; 18; 18; 21; 24; 27; 30" spellcheck="false"></textarea><small>Hasta 5.000 observaciones por conjunto. No incluyas símbolos de moneda ni separadores de miles.</small></label>
+                <label class="statistics-field statistics-variance-field" for="statistics-variance"><span>Definición de varianza y desviación</span><select id="statistics-variance"><option value="sample">Muestral · dividir entre n − 1</option><option value="population">Poblacional · dividir entre n</option></select></label>
+              </section>
+              <div class="statistics-tabs" id="statistics-tabs" role="group" aria-label="Tipo de análisis">
+                <button type="button" class="statistics-tab is-selected" data-statistics-tab="descriptive" aria-pressed="true"><span>01</span><strong>Descriptiva</strong><small>Indicadores y percentiles</small></button>
+                <button type="button" class="statistics-tab" data-statistics-tab="frequency" aria-pressed="false"><span>02</span><strong>Frecuencias</strong><small>Distribución e histograma</small></button>
+                <button type="button" class="statistics-tab" data-statistics-tab="regression" aria-pressed="false"><span>03</span><strong>Regresión</strong><small>Correlación y ajuste lineal</small></button>
+                <button type="button" class="statistics-tab" data-statistics-tab="comparison" aria-pressed="false"><span>04</span><strong>Comparar</strong><small>Dos conjuntos de datos</small></button>
+              </div>
+              <section class="statistics-panel" data-statistics-panel="descriptive">
+                <div class="surface statistics-action-panel"><div><h2>Estadística descriptiva</h2><p>Calcula tendencia central, dispersión, cuartiles y percentiles.</p></div><button class="button button-primary" id="statistics-run-descriptive" type="button">Calcular indicadores <span aria-hidden="true">→</span></button></div>
+              </section>
+              <section class="statistics-panel" data-statistics-panel="frequency" hidden>
+                <form class="surface statistics-action-panel statistics-action-form" id="statistics-frequency-form"><div><h2>Distribución de frecuencias</h2><p>Elige el número de intervalos o deja el valor automático. Para pocos valores distintos se muestra una tabla discreta.</p></div><label class="statistics-field statistics-bin-field"><span>Intervalos (opcional)</span><input id="statistics-bins" type="number" min="2" max="40" step="1" placeholder="Automático"></label><button class="button button-primary" type="submit">Generar distribución <span aria-hidden="true">→</span></button></form>
+              </section>
+              <section class="statistics-panel" data-statistics-panel="regression" hidden>
+                <form class="surface statistics-action-panel statistics-regression-form" id="statistics-regression-form"><div><h2>Regresión lineal y correlación</h2><p>Introduce pares X e Y en el mismo orden. Ambos conjuntos deben tener igual número de observaciones.</p></div><div class="statistics-pair-grid"><label class="statistics-field" for="statistics-x-values"><span>Valores X</span><textarea id="statistics-x-values" rows="4" maxlength="100000" placeholder="1; 2; 3; 4; 5" spellcheck="false"></textarea></label><label class="statistics-field" for="statistics-y-values"><span>Valores Y</span><textarea id="statistics-y-values" rows="4" maxlength="100000" placeholder="2; 4; 5; 4; 6" spellcheck="false"></textarea></label></div><button class="button button-primary" type="submit">Ajustar recta <span aria-hidden="true">→</span></button></form>
+              </section>
+              <section class="statistics-panel" data-statistics-panel="comparison" hidden>
+                <form class="surface statistics-action-panel statistics-comparison-form" id="statistics-comparison-form"><div><h2>Comparación entre conjuntos</h2><p>Compara indicadores descriptivos de A y B usando la misma definición de varianza.</p></div><label class="statistics-field" for="statistics-compare-values"><span>Datos del conjunto B</span><textarea id="statistics-compare-values" rows="4" maxlength="100000" placeholder="10; 14; 16; 20; 22" spellcheck="false"></textarea></label><button class="button button-primary" type="submit">Comparar conjuntos <span aria-hidden="true">→</span></button></form>
+              </section>
+              <p class="statistics-status" id="statistics-status" role="status" aria-live="polite">Introduce un conjunto de datos y selecciona el análisis que necesitas.</p>
+              <div id="statistics-result" class="statistics-result" aria-live="polite" aria-atomic="true"><div class="view-empty-state"><span aria-hidden="true">σ</span><strong>Aún no hay resultados</strong><p>Introduce un conjunto de datos y ejecuta un análisis para mostrar los indicadores, gráficos o comparaciones aquí.</p></div></div>
+              <p class="statistics-disclaimer">Los cálculos se realizan localmente con números de doble precisión. Revisa la metodología y el tipo de muestra antes de presentar resultados en trabajos académicos; la asociación estadística no demuestra causalidad.</p>
+            </div>
+            <aside class="surface statistics-saved-card"><div class="statistics-saved-heading"><div><span class="section-kicker">TU COLECCIÓN</span><h2>Análisis guardados</h2><p>Conserva conjuntos completos y vuelve a ejecutar sus análisis.</p></div><span class="statistics-saved-count" id="statistics-saved-count">0</span></div><div id="saved-analyses-list" aria-live="polite" aria-relevant="additions text" class="statistics-saved-list"><div class="statistics-empty-saved"><strong>Aún no guardas conjuntos</strong><p>Guarda los datos para recuperarlos después.</p></div></div></aside>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-solver" data-view-panel="solver" hidden aria-labelledby="view-title-solver">
+          <div class="page-heading solver-page-heading"><div><span class="section-kicker">COMPRENDER Y COMPROBAR</span><h1 id="view-title-solver">Solucionador</h1><p>Desglosa operaciones y resuelve ecuaciones paso a paso, con comprobación de resultados.</p></div></div>
+          <div class="solver-mode-tabs" id="solver-mode-tabs" role="group" aria-label="Tipo de procedimiento">
+            <button type="button" class="solver-mode-button is-selected" data-solver-mode="steps" aria-pressed="true"><span>01</span><strong>Operaciones</strong><small>Explicación aritmética</small></button>
+            <button type="button" class="solver-mode-button" data-solver-mode="equation" aria-pressed="false"><span>02</span><strong>Ecuaciones</strong><small>Lineales y cuadráticas</small></button>
+            <button type="button" class="solver-mode-button" data-solver-mode="system" aria-pressed="false"><span>03</span><strong>Sistemas 2 × 2</strong><small>Dos ecuaciones lineales</small></button>
+          </div>
+
+          <section class="solver-panel" data-solver-panel="steps" id="solver-steps-panel">
+            <div class="surface solver-workspace">
+              <div class="solver-workspace-heading"><span class="solver-icon">∑</span><div><h2>Explicar una operación</h2><p>Introduce una expresión válida y observa cómo se reduce respetando los paréntesis y la prioridad matemática.</p></div></div>
+              <form id="solver-step-form" class="solver-form">
+                <label class="solver-field"><span>Expresión matemática</span><input id="solver-step-expression" type="text" autocomplete="off" maxlength="512" placeholder="(5 + 3) × 2" required></label>
+                <div class="solver-form-row"><label class="solver-field solver-angle-field"><span>Unidad angular</span><select id="solver-step-angle"><option value="DEG">Grados (DEG)</option><option value="RAD">Radianes (RAD)</option></select></label><button class="button button-primary solver-submit" type="submit">Ver procedimiento <span aria-hidden="true">→</span></button></div>
+                <p class="solver-field-note">Admite las funciones de la calculadora científica, porcentajes, factoriales y operaciones encadenadas.</p>
+              </form>
+            </div>
+            <div class="solver-output" id="solver-step-output" hidden aria-live="polite" aria-atomic="true"></div>
+          </section>
+
+          <section class="solver-panel" data-solver-panel="equation" id="solver-equation-panel" hidden>
+            <div class="surface solver-workspace">
+              <div class="solver-workspace-heading"><span class="solver-icon">x</span><div><h2>Resolver una ecuación</h2><p>Encuentra x en ecuaciones lineales y cuadráticas, con desarrollo de la solución y comprobación.</p></div></div>
+              <form id="solver-equation-form" class="solver-form">
+                <label class="solver-field"><span>Ecuación</span><input id="solver-equation-input" type="text" autocomplete="off" maxlength="256" placeholder="2x + 6 = 14" required></label>
+                <p class="solver-field-note">Puedes escribir multiplicación implícita (2x), paréntesis y potencias enteras hasta segundo grado. Variable admitida: x.</p>
+                <button class="button button-primary solver-submit" type="submit">Resolver ecuación <span aria-hidden="true">→</span></button>
+              </form>
+            </div>
+            <div class="solver-output" id="solver-equation-output" hidden aria-live="polite" aria-atomic="true"></div>
+          </section>
+
+          <section class="solver-panel" data-solver-panel="system" id="solver-system-panel" hidden>
+            <div class="surface solver-workspace">
+              <div class="solver-workspace-heading"><span class="solver-icon">{x,y}</span><div><h2>Resolver un sistema 2 × 2</h2><p>Resuelve dos ecuaciones lineales con dos incógnitas y verifica el par de soluciones.</p></div></div>
+              <form id="solver-system-form" class="solver-form">
+                <div class="solver-system-fields"><label class="solver-field"><span>Primera ecuación</span><input id="solver-system-first" type="text" autocomplete="off" maxlength="256" placeholder="x + y = 7" required></label><label class="solver-field"><span>Segunda ecuación</span><input id="solver-system-second" type="text" autocomplete="off" maxlength="256" placeholder="2x − y = 2" required></label></div>
+                <p class="solver-field-note">Admite x e y, coeficientes numéricos y paréntesis. No admite productos entre variables ni potencias.</p>
+                <button class="button button-primary solver-submit" type="submit">Resolver sistema <span aria-hidden="true">→</span></button>
+              </form>
+            </div>
+            <div class="solver-output" id="solver-system-output" hidden aria-live="polite" aria-atomic="true"></div>
+          </section>
+          <p class="solver-disclaimer">El solucionador trabaja con números reales. Las raíces cuadráticas irracionales se presentan como aproximaciones; los sistemas admiten dos ecuaciones lineales. No se admiten, por ahora, ecuaciones simbólicas generales ni soluciones complejas.</p>
+        </section>
+
+        <section class="view-panel" id="view-projects" data-view-panel="projects" hidden aria-labelledby="view-title-projects">
+          <div class="page-heading projects-page-heading"><div><span class="section-kicker">CUADERNOS DE CÁLCULO</span><h1 id="view-title-projects">Proyectos</h1><p>Reúne operaciones, conversiones, análisis y notas dentro de un mismo trabajo.</p></div><div class="page-heading-actions"><button class="button button-secondary" id="import-project-backup" type="button">Importar respaldo</button><button class="button button-primary" id="project-create" type="button">＋ Crear proyecto</button></div></div>
+          <div class="projects-layout">
+            <aside class="surface projects-collection-card"><div class="projects-collection-heading"><div><span class="section-kicker">TU ESPACIO</span><h2>Cuadernos y plantillas</h2></div><span class="projects-collection-count" id="projects-collection-count">0</span></div>
+              <div class="projects-collection-tabs" role="group" aria-label="Filtrar proyectos"><button type="button" data-project-filter="projects" class="is-selected" aria-pressed="true">Proyectos</button><button type="button" data-project-filter="templates" aria-pressed="false">Plantillas</button></div>
+              <div id="projects-collection" aria-live="polite" aria-relevant="additions text" class="projects-collection-list"><div class="projects-empty-collection"><span>▤</span><strong>Aún no tienes proyectos</strong><p>Crea un cuaderno para organizar cálculos, notas y escenarios.</p></div></div>
+              <p class="projects-collection-footnote">Los proyectos se guardan en este dispositivo. Al activar la sincronización de tu cuenta, también estarán disponibles en tus otros dispositivos. Cada cuaderno conserva copias independientes de los cálculos que añadas.</p>
+            </aside>
+            <section class="surface projects-workspace-card" id="project-workspace" aria-live="polite"><div class="projects-empty-workspace"><span class="projects-empty-illustration">▤</span><span class="section-kicker">CUADERNOS DE CÁLCULO</span><h2>Todo el trabajo, en un mismo lugar</h2><p>Crea un proyecto para reunir resultados de la calculadora, conversiones, procedimientos, finanzas y notas.</p><button class="button button-primary" type="button" data-project-action="create">Crear mi primer proyecto</button></div></section>
+          </div>
+          <p class="projects-disclaimer">Los proyectos conservan una copia de los resultados y los metadatos necesarios para recuperar cálculos. Los escenarios son estimaciones introducidas por el usuario; comprueba sus unidades antes de compararlos.</p>
+        </section>
+
+        <section class="view-panel" id="view-history" data-view-panel="history" hidden aria-labelledby="view-title-history">
+          <div class="page-heading"><div><span class="section-kicker">TU BIBLIOTECA DE OPERACIONES</span><h1 id="view-title-history">Historial</h1><p>Recupera, etiqueta, filtra y organiza todos tus cálculos en un mismo lugar.</p></div><div class="page-heading-actions"><button class="button button-secondary" id="export-history" type="button">Exportar</button><button class="button button-secondary" id="import-history" type="button">Importar</button><button class="button button-secondary" id="clear-history" type="button">Limpiar historial</button></div></div>
+          <div class="surface data-card library-card">
+            <div class="toolbar library-search-toolbar"><label class="search-field"><span>⌕</span><input type="search" id="history-search" placeholder="Buscar expresión, resultado, etiqueta o tipo de operación…"></label><select id="history-filter" aria-label="Filtrar periodo"><option value="all">Todos los registros</option><option value="favorites">Solo favoritos</option><option value="today">Hoy</option><option value="week">Últimos 7 días</option></select></div>
+            <div class="library-filter-grid" aria-label="Filtros avanzados del historial">
+              <label class="library-filter-field">Desde<input type="date" id="history-date-from"></label>
+              <label class="library-filter-field">Hasta<input type="date" id="history-date-to"></label>
+              <label class="library-filter-field">Modo<select id="history-mode"><option value="all">Todos</option><option value="standard">Estándar</option><option value="scientific">Científico</option></select></label>
+              <label class="library-filter-field">Etiqueta<select id="history-tag"><option value="">Todas las etiquetas</option></select></label>
+              <label class="library-filter-field">Precisión<select id="history-accuracy"><option value="all">Exactos y aproximados</option><option value="exact">Solo exactos</option><option value="approximate">Solo aproximados</option></select></label>
+              <label class="library-filter-field">Ordenar por<select id="history-sort"><option value="newest">Más recientes</option><option value="oldest">Más antiguos</option><option value="name">Nombre</option><option value="usage">Frecuencia de uso</option></select></label>
+            </div>
+            <p class="library-filter-error" id="history-date-error" hidden>El intervalo de fechas no es válido. Revisa los campos «Desde» y «Hasta».</p>
+            <div class="library-bulk-bar" id="history-bulk-bar" hidden><span class="library-selection-count" data-selection-count>0 seleccionados</span><div class="library-bulk-actions"><button type="button" class="button button-secondary" data-bulk-action="favorite">★ Marcar favoritos</button><button type="button" class="button button-secondary" data-bulk-action="tags">Etiquetas</button><button type="button" class="button button-secondary" data-bulk-action="export">Exportar</button><button type="button" class="button button-secondary" data-bulk-action="share">Compartir una</button><button type="button" class="button button-secondary" data-bulk-action="project">Añadir a proyecto</button><button type="button" class="button button-danger-soft" data-bulk-action="delete">Eliminar</button><button type="button" class="text-action" data-bulk-action="clear">Cancelar selección</button></div></div>
+            <div id="history-list" aria-live="polite" aria-relevant="additions text" class="record-list"><div class="empty-state"><span class="empty-icon">◷</span><strong>Tu historial aparecerá aquí</strong><p>Los cálculos, conversiones y ejecuciones de plantillas se pueden guardar y recuperar en cualquier momento.</p></div></div>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-favorites" data-view-panel="favorites" hidden aria-labelledby="view-title-favorites">
+          <div class="page-heading"><div><span class="section-kicker">TU BIBLIOTECA PERSONAL</span><h1 id="view-title-favorites">Favoritos</h1><p>Organiza tus operaciones importantes en colecciones y encuentra las que utilizas con mayor frecuencia.</p></div><div class="page-heading-actions"><button class="button button-secondary" id="export-favorites" type="button">Exportar</button><button class="button button-secondary" id="import-favorites" type="button">Importar</button><button class="button button-primary" id="favorite-collection-create" type="button">＋ Nueva colección</button></div></div>
+          <div class="surface data-card library-card">
+            <div class="favorite-collections-toolbar"><label class="library-filter-field">Colección<select id="favorites-collection-filter"><option value="all">Todos los favoritos</option></select></label><label class="search-field"><span>⌕</span><input type="search" id="favorites-search" placeholder="Buscar en favoritos…"></label><label class="library-filter-field">Etiqueta<select id="favorites-tag-filter"><option value="">Todas las etiquetas</option></select></label><button type="button" class="button button-secondary" id="export-favorite-collection">Exportar colección</button><button type="button" class="button button-secondary" id="favorite-collection-manage">Administrar</button></div>
+            <div class="library-filter-grid library-filter-grid-favorites" aria-label="Filtros avanzados de favoritos">
+              <label class="library-filter-field">Desde<input type="date" id="favorites-date-from"></label>
+              <label class="library-filter-field">Hasta<input type="date" id="favorites-date-to"></label>
+              <label class="library-filter-field">Modo<select id="favorites-mode"><option value="all">Todos</option><option value="standard">Estándar</option><option value="scientific">Científico</option></select></label>
+              <label class="library-filter-field">Precisión<select id="favorites-accuracy"><option value="all">Exactos y aproximados</option><option value="exact">Solo exactos</option><option value="approximate">Solo aproximados</option></select></label>
+              <label class="library-filter-field">Ordenar por<select id="favorites-sort"><option value="usage">Frecuencia de uso</option><option value="newest">Más recientes</option><option value="oldest">Más antiguos</option><option value="name">Nombre</option></select></label>
+            </div>
+            <p class="library-filter-error" id="favorites-date-error" hidden>El intervalo de fechas no es válido. Revisa los campos «Desde» y «Hasta».</p>
+            <div class="favorite-collections-list" id="favorite-collections-list" aria-label="Colecciones de favoritos"></div>
+            <div class="library-bulk-bar" id="favorites-bulk-bar" hidden><span class="library-selection-count" data-selection-count>0 seleccionados</span><div class="library-bulk-actions"><button type="button" class="button button-secondary" data-bulk-action="tags">Etiquetas</button><button type="button" class="button button-secondary" data-bulk-action="collection">Añadir a colección</button><button type="button" class="button button-secondary" data-bulk-action="project">Añadir a proyecto</button><button type="button" class="button button-secondary" data-bulk-action="export">Exportar</button><button type="button" class="button button-secondary" data-bulk-action="share">Compartir una</button><button type="button" class="button button-danger-soft" data-bulk-action="delete">Quitar favoritos</button><button type="button" class="text-action" data-bulk-action="clear">Cancelar selección</button></div></div>
+            <div id="favorites-list" aria-live="polite" aria-relevant="additions text" class="record-list"><div class="empty-state"><span class="empty-icon">☆</span><strong>Aún no tienes favoritos</strong><p>Guarda operaciones desde la calculadora o selecciónalas en el historial.</p></div></div>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-privacy" data-view-panel="privacy" hidden aria-labelledby="view-title-privacy">
+          <div class="page-heading privacy-page-heading"><div><span class="section-kicker">CONTROL PERSONAL DE INFORMACIÓN</span><h1 id="view-title-privacy">Mis datos y privacidad</h1><p>Consulta, descarga y administra la información que Calculadora guarda en este dispositivo y en tu cuenta.</p></div><button class="button button-secondary" id="privacy-refresh" type="button">Actualizar información</button></div>
+          <section class="surface privacy-account-summary"><div><span class="privacy-account-icon">◈</span><div><strong>Tu información</strong><p id="privacy-account-summary-text">No hay una cuenta conectada en este dispositivo.</p></div></div><p id="privacy-inventory-status" class="field-note view-state-message" role="status" aria-live="polite" aria-atomic="true">Se mostrarán los datos locales y remotos disponibles.</p></section>
+          <div class="privacy-inventory-totals" id="privacy-inventory-totals"><article><span>En este dispositivo</span><strong>0</strong><small>Datos locales</small></article><article><span>En la cuenta</span><strong>—</strong><small>Inicia sesión para consultar</small></article></div>
+          <section class="surface privacy-section-card"><div class="privacy-section-heading"><div><span class="section-kicker">INVENTARIO DE DATOS</span><h2>Qué información se conserva</h2><p>Los recuentos se consultan desde la cuenta y desde el almacenamiento local disponible.</p></div></div><div class="privacy-data-inventory" id="privacy-data-inventory"><div class="privacy-empty">Actualiza la información para consultar los recuentos.</div></div><p class="field-note" id="privacy-local-data-note">Los datos que aún no se han sincronizado permanecen únicamente en este dispositivo.</p></section>
+          <section class="surface privacy-section-card"><div class="privacy-section-heading"><div><span class="section-kicker">PORTABILIDAD</span><h2>Descargar mis datos</h2><p>Genera una copia JSON de la cuenta y de este dispositivo. En modo invitado exporta los datos locales. No incluye contraseñas, tokens ni credenciales de acceso.</p></div></div><div class="privacy-action-row"><div><strong id="privacy-export-title">Copia completa de la cuenta</strong><p>Incluye historial, favoritos, colecciones, proyectos, plantillas, gráficas, análisis, preferencias, actividad de sincronización, perfil y archivos de avatar. También incorpora los datos locales y borradores de este dispositivo.</p></div><button class="button button-primary" id="privacy-export-account" type="button" disabled>Descargar copia completa</button></div></section>
+          <section class="surface privacy-section-card"><div class="privacy-section-heading"><div><span class="section-kicker">GESTIÓN SELECTIVA</span><h2>Eliminar datos concretos</h2><p>Estas acciones no eliminan la cuenta ni afectan a otros módulos.</p></div></div>
+            <div class="privacy-destructive-action"><div><strong>Eliminar historial</strong><p>Elimina las operaciones del historial de la cuenta y de este dispositivo. Los favoritos, proyectos y plantillas se conservan.</p></div><button class="button button-danger-soft" id="privacy-clear-history" type="button">Eliminar historial</button></div>
+            <div class="privacy-favorites-manager"><div class="privacy-favorites-heading"><div><strong>Eliminar favoritos seleccionados</strong><p>Elige los favoritos que deseas quitar. Las operaciones originales del historial no se eliminan.</p></div><span id="privacy-selected-favorites-count">0 seleccionados</span></div><div class="privacy-favorites-list" id="privacy-favorites-select"><p class="privacy-empty">No hay favoritos cargados en este dispositivo.</p></div><div class="privacy-favorites-footer"><button class="button button-danger-soft" id="privacy-delete-favorites" type="button" disabled>Eliminar seleccionados</button></div></div>
+          </section>
+          <section class="surface privacy-section-card"><div class="privacy-section-heading"><div><span class="section-kicker">DISPOSITIVO Y SINCRONIZACIÓN</span><h2>Controlar dónde se guardan los datos</h2><p>La información local y la información de la cuenta se administran por separado.</p></div></div>
+            <div class="privacy-destructive-action"><div><strong>Sincronización con la nube</strong><p id="privacy-sync-status">La sincronización requiere una cuenta iniciada.</p><label class="privacy-sync-toggle"><input type="checkbox" id="privacy-sync-enabled" disabled><span>Permitir sincronización de esta cuenta en este dispositivo</span></label><small>Desactivarla no elimina los datos que ya están guardados en la nube. No se enviarán ni recibirán cambios desde este dispositivo hasta volver a activarla.</small></div><button class="button button-secondary" type="button" data-view="settings">Preferencias</button></div>
+            <div class="privacy-destructive-action"><div><strong>Borrar los datos locales de este dispositivo</strong><p>Elimina el almacenamiento de la aplicación y cierra la sesión en este dispositivo. No borra los datos de tu cuenta en la nube ni afecta a otros dispositivos.</p></div><button class="button button-danger-soft" id="privacy-clear-local" type="button">Borrar datos locales</button></div>
+          </section>
+          <section class="surface privacy-danger-zone"><div><span class="section-kicker">ACCIÓN IRREVERSIBLE</span><h2>Eliminar mi cuenta</h2><p>Elimina permanentemente tu perfil, sesiones y todos los datos asociados a la cuenta en Supabase: historial, favoritos, colecciones, proyectos, plantillas, gráficas, análisis, preferencias, eventos de sincronización y archivos de avatar. También cerrará el acceso de los demás dispositivos. Esta acción no se puede deshacer.</p><button class="button button-danger" id="privacy-delete-account-open" type="button" disabled>Eliminar cuenta definitivamente</button></div></section>
+        </section>
+
+        <section class="view-panel" id="view-settings" data-view-panel="settings" hidden aria-labelledby="view-title-settings">
+          <div class="page-heading"><div><span class="section-kicker">PERSONALIZACIÓN</span><h1 id="view-title-settings">Preferencias</h1><p>Configura la apariencia y el comportamiento de tu calculadora.</p></div></div>
           <form id="settings-form" class="settings-grid">
             <section class="surface settings-card profile-settings-card">
-              <div class="settings-card-heading"><span class="settings-icon">◎</span><div><h2>Tu perfil</h2><p>Personaliza tu nombre, usuario y foto de cuenta.</p></div></div>
-              <div id="profile-guest" class="profile-guest"><p>Inicia sesión para crear tu perfil y sincronizarlo con tu cuenta.</p><button type="button" class="button button-secondary" id="profile-open-account">Iniciar sesión o registrarme</button></div>
+              <div class="settings-card-heading"><span class="settings-icon">◎</span><div><h2>Perfil y cuenta</h2><p>Administra tus datos personales, seguridad, notificaciones y acciones de cuenta.</p></div></div>
+              <div id="profile-guest" class="profile-guest"><p>Inicia sesión para administrar tu perfil y sincronizar los datos con tu cuenta.</p><button type="button" class="button button-secondary" id="profile-open-account">Iniciar sesión o registrarme</button></div>
               <div id="profile-editor" class="profile-editor" hidden>
-                <div class="profile-avatar-editor">
-                  <span class="avatar profile-avatar" id="profile-avatar-preview"><img id="profile-avatar-image" alt="Vista previa del avatar" hidden><span id="profile-avatar-initial">U</span></span>
-                  <div class="profile-avatar-controls"><label class="field-label" for="profile-avatar-file">Imagen de perfil</label><input id="profile-avatar-file" type="file" accept="image/jpeg,image/png,image/webp"><p class="field-note" id="profile-avatar-status">Puedes subir una foto JPEG, PNG o WebP de hasta 1,4 MB.</p><button type="button" class="text-action" id="profile-remove-avatar" hidden>Quitar foto de perfil</button></div>
-                </div>
-                <div class="profile-fields">
-                  <div><label class="field-label" for="profile-display-name">Nombre</label><input id="profile-display-name" type="text" maxlength="80" autocomplete="name" placeholder="Tu nombre"></div>
-                  <div><label class="field-label" for="profile-username">Nombre de usuario</label><div class="username-input"><span aria-hidden="true">@</span><input id="profile-username" type="text" maxlength="24" minlength="3" pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,23}" autocomplete="username" placeholder="tuusuario"></div><p class="field-note">De 3 a 24 caracteres: letras, números, puntos, guiones y guiones bajos.</p></div>
-                  <div class="profile-email-field"><label class="field-label" for="profile-email">Correo de la cuenta</label><input id="profile-email" type="email" disabled></div>
-                </div>
-                <div class="profile-save-row"><button type="button" class="button button-primary" id="save-profile">Guardar perfil</button></div>
-                <section class="profile-security-section" aria-labelledby="profile-security-title">
-                  <div class="profile-security-heading"><span class="settings-icon">⌑</span><div><h3 id="profile-security-title">Seguridad de la cuenta</h3><p>Actualiza el correo y la contraseña de acceso.</p></div></div>
-                  <div class="profile-security-grid">
-                    <section class="profile-security-panel" aria-labelledby="email-change-title">
-                      <h4 id="email-change-title">Cambiar correo electrónico</h4>
-                      <label class="field-label" for="profile-new-email">Correo nuevo</label>
-                      <input id="profile-new-email" type="email" autocomplete="email" maxlength="254" placeholder="nuevo@correo.com">
-                      <label class="field-label" for="email-change-current-password">Confirma con tu contraseña actual</label>
-                      <input id="email-change-current-password" type="password" autocomplete="current-password" maxlength="128" placeholder="Contraseña actual">
-                      <button type="button" class="button button-secondary button-full" id="request-email-change">Enviar confirmación</button>
-                      <p class="field-note security-status" id="email-change-status" aria-live="polite"></p>
-                      <p class="field-note">El correo solo cambiará después de abrir el enlace enviado a la nueva dirección. El enlace caduca en 30 minutos.</p>
-                    </section>
-                    <section class="profile-security-panel" aria-labelledby="password-change-title">
-                      <h4 id="password-change-title">Cambiar contraseña</h4>
-                      <label class="field-label" for="password-current">Contraseña actual</label>
-                      <input id="password-current" type="password" autocomplete="current-password" maxlength="128" placeholder="Contraseña actual">
-                      <label class="field-label" for="password-new">Contraseña nueva</label>
-                      <input id="password-new" type="password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="Mínimo 10 caracteres">
-                      <label class="field-label" for="password-confirm">Confirmar contraseña nueva</label>
-                      <input id="password-confirm" type="password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="Repite la contraseña nueva">
-                      <button type="button" class="button button-secondary button-full" id="change-password">Cambiar contraseña</button>
-                      <p class="field-note security-status" id="password-change-status" aria-live="polite"></p>
-                      <p class="field-note">Por seguridad, al cambiar la contraseña se cerrarán las demás sesiones activas.</p>
-                    </section>
+                <nav class="profile-tabs" aria-label="Secciones del perfil" role="tablist">
+                  <button type="button" class="profile-tab is-active" role="tab" aria-selected="true" aria-controls="profile-panel-personal" id="profile-tab-personal" data-profile-tab="personal">Información personal</button>
+                  <button type="button" class="profile-tab" role="tab" aria-selected="false" aria-controls="profile-panel-security" id="profile-tab-security" data-profile-tab="security">Seguridad y acceso</button>
+                  <button type="button" class="profile-tab" role="tab" aria-selected="false" aria-controls="profile-panel-notifications" id="profile-tab-notifications" data-profile-tab="notifications">Preferencias</button>
+                  <button type="button" class="profile-tab" role="tab" aria-selected="false" aria-controls="profile-panel-danger" id="profile-tab-danger" data-profile-tab="danger">Gestión de cuenta</button>
+                </nav>
+                <section class="profile-tab-panel is-active" id="profile-panel-personal" role="tabpanel" aria-labelledby="profile-tab-personal" data-profile-panel="personal">
+                  <div class="profile-section-heading"><div><span class="section-kicker">DATOS BÁSICOS Y PÚBLICOS</span><h3>Información personal</h3><p>Estos datos describen tu perfil. El correo y el identificador de cuenta se mantienen protegidos.</p></div></div>
+                  <div class="profile-avatar-editor">
+                    <span class="avatar profile-avatar profile-avatar-crop" id="profile-avatar-preview" aria-label="Vista previa circular. Después de elegir una imagen, arrástrala para encuadrarla y usa el control de zoom."><img id="profile-avatar-image" alt="Vista previa del avatar" hidden><span id="profile-avatar-initial">U</span></span>
+                    <div class="profile-avatar-controls"><label class="field-label" for="profile-avatar-file">Foto de perfil</label><input id="profile-avatar-file" type="file" accept="image/jpeg,image/png,image/webp"><p class="field-note" id="profile-avatar-status">JPEG, PNG o WebP. Máximo 1,4 MB.</p><div class="avatar-zoom-heading"><label class="field-label" for="profile-avatar-zoom">Zoom y encuadre</label><output id="profile-avatar-zoom-value" for="profile-avatar-zoom">1×</output></div><input id="profile-avatar-zoom" class="profile-avatar-zoom" type="range" min="1" max="2.5" step="0.1" value="1" disabled aria-describedby="profile-avatar-status"><button type="button" class="text-action" id="profile-remove-avatar" hidden>Quitar foto de perfil</button></div>
                   </div>
+                  <div class="profile-fields profile-fields-grid">
+                    <div><label class="field-label" for="profile-first-name">Nombre</label><input id="profile-first-name" type="text" maxlength="60" autocomplete="given-name" placeholder="Tu nombre"></div>
+                    <div class="profile-readonly-field"><label class="field-label" for="profile-account-id">ID de cuenta</label><input id="profile-account-id" type="text" readonly disabled aria-describedby="profile-account-id-note"><p class="field-note" id="profile-account-id-note">Identificador interno asignado por el sistema. No se puede editar.</p></div>
+                    <div><label class="field-label" for="profile-last-name">Apellido</label><input id="profile-last-name" type="text" maxlength="60" autocomplete="family-name" placeholder="Tu apellido"></div>
+                    <div><label class="field-label" for="profile-username">Nombre de usuario (@)</label><div class="username-input"><span aria-hidden="true">@</span><input id="profile-username" type="text" maxlength="24" minlength="3" pattern="[A-Za-z0-9](?:[A-Za-z0-9._]|-){2,23}" autocomplete="username" placeholder="tuusuario"></div><p class="field-note">3–24 caracteres: letras, números, puntos, guiones y guiones bajos. Cambiarlo puede afectar enlaces compartidos anteriores.</p></div>
+                    <div class="profile-email-field"><label class="field-label" for="profile-email">Correo principal</label><input id="profile-email" type="email" disabled readonly aria-describedby="profile-email-note"><p class="field-note" id="profile-email-note">Dato protegido. Para cambiarlo debes confirmar tu contraseña y verificar el nuevo correo desde un enlace.</p></div>
+                    <div class="profile-field-wide"><label class="field-label" for="profile-bio">Biografía</label><textarea id="profile-bio" rows="3" maxlength="240" placeholder="Cuéntanos brevemente sobre ti (máximo 240 caracteres)."></textarea><p class="field-note"><span id="profile-bio-count">0</span>/240 caracteres</p></div>
+                    <div><label class="field-label" for="profile-job-title">Cargo o rol</label><input id="profile-job-title" type="text" maxlength="100" placeholder="Ej. Técnico, estudiante, profesional"></div>
+                    <div><label class="field-label" for="profile-company">Empresa u organización</label><input id="profile-company" type="text" maxlength="100" autocomplete="organization" placeholder="Nombre de empresa (opcional)"></div>
+                    <div><label class="field-label" for="profile-website-url">Sitio web</label><input id="profile-website-url" type="url" maxlength="2048" autocomplete="url" placeholder="https://ejemplo.com"></div>
+                    <div><label class="field-label" for="profile-social-url">Enlace social o profesional</label><input id="profile-social-url" type="url" maxlength="2048" placeholder="https://…"></div>
+                  </div>
+                  <div class="profile-section-heading"><div><span class="section-kicker">DATOS PRIVADOS</span><h3>Contacto y ubicación</h3><p>Solo se utilizan para los servicios y comunicaciones que habilites.</p></div></div>
+                  <div class="profile-fields profile-fields-grid">
+                    <div><label class="field-label" for="profile-phone-country-code">Código de país</label><select id="profile-phone-country-code"><option value="+57">Colombia (+57)</option><option value="+34">España (+34)</option><option value="+1">Estados Unidos / Canadá (+1)</option><option value="+52">México (+52)</option><option value="+54">Argentina (+54)</option><option value="+56">Chile (+56)</option><option value="+51">Perú (+51)</option><option value="+55">Brasil (+55)</option><option value="+44">Reino Unido (+44)</option><option value="+49">Alemania (+49)</option></select></div>
+                    <div><label class="field-label" for="profile-phone-number">Teléfono móvil</label><input id="profile-phone-number" type="tel" inputmode="tel" maxlength="24" autocomplete="tel-national" placeholder="Número sin código de país"><p class="field-note" id="profile-phone-status">No verificado. La verificación SMS todavía no está disponible.</p><button class="button button-secondary button-small" id="profile-phone-verify" type="button" disabled>Verificación SMS no configurada</button></div>
+                    <div><label class="field-label" for="profile-country">País</label><input id="profile-country" type="text" maxlength="80" autocomplete="country-name" placeholder="País"></div>
+                    <div><label class="field-label" for="profile-city">Ciudad</label><input id="profile-city" type="text" maxlength="100" autocomplete="address-level2" placeholder="Ciudad"></div>
+                    <div class="profile-field-wide"><label class="field-label" for="profile-address">Dirección</label><input id="profile-address" type="text" maxlength="240" autocomplete="street-address" placeholder="Dirección (opcional)"></div>
+                    <div><label class="field-label" for="profile-timezone">Zona horaria</label><select id="profile-timezone"><option value="America/Bogota">Bogotá (UTC−05:00)</option><option value="America/Mexico_City">Ciudad de México</option><option value="America/New_York">Nueva York</option><option value="America/Los_Angeles">Los Ángeles</option><option value="Europe/Madrid">Madrid</option><option value="Europe/London">Londres</option><option value="America/Argentina/Buenos_Aires">Buenos Aires</option><option value="America/Santiago">Santiago</option><option value="America/Lima">Lima</option><option value="America/Sao_Paulo">São Paulo</option><option value="UTC">UTC</option></select></div>
+                    <div><label class="field-label" for="profile-language">Idioma preferido</label><select id="profile-language"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option><option value="fr">Français</option></select><p class="field-note">Esta preferencia adapta el formato de fechas. Los textos de la interfaz de esta versión siguen disponibles en español.</p></div>
+                  </div>
+                  <div class="profile-save-row"><button type="button" class="button button-primary" id="save-profile">Guardar información personal</button></div>
+                </section>
+                <section class="profile-tab-panel" id="profile-panel-security" role="tabpanel" aria-labelledby="profile-tab-security" data-profile-panel="security" hidden>
+                  <div class="profile-section-heading"><div><span class="section-kicker">ACCESO A LA CUENTA</span><h3>Seguridad y acceso</h3><p>Los cambios sensibles requieren validar tus credenciales actuales.</p></div></div>
+                  <div class="profile-security-grid">
+                    <section class="profile-security-panel"><h4>Cambiar correo electrónico</h4><label class="field-label" for="profile-new-email">Correo nuevo</label><input id="profile-new-email" type="email" autocomplete="email" maxlength="254" placeholder="nuevo@correo.com"><label class="field-label" for="email-change-current-password">Contraseña actual</label><div class="password-field-control"><input id="email-change-current-password" type="password" autocomplete="current-password" maxlength="128" placeholder="Contraseña actual"><button type="button" data-toggle-password="email-change-current-password" aria-label="Mostrar contraseña">Mostrar</button></div><button type="button" class="button button-secondary button-full" id="request-email-change">Enviar enlace de confirmación</button><p class="field-note security-status" id="email-change-status" aria-live="polite"></p><p class="field-note">El correo principal no cambiará hasta abrir el enlace enviado a la nueva dirección. Caduca en 30 minutos.</p></section>
+                    <section class="profile-security-panel"><h4>Cambiar contraseña</h4><label class="field-label" for="password-current">Contraseña actual</label><div class="password-field-control"><input id="password-current" type="password" autocomplete="current-password" maxlength="128" placeholder="Contraseña actual"><button type="button" data-toggle-password="password-current" aria-label="Mostrar contraseña actual">Mostrar</button></div><label class="field-label" for="password-new">Nueva contraseña</label><div class="password-field-control"><input id="password-new" type="password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="Mínimo 10 caracteres"><button type="button" data-toggle-password="password-new" aria-label="Mostrar nueva contraseña">Mostrar</button></div><meter id="password-strength-meter" min="0" max="4" value="0">0 de 4</meter><p class="field-note" id="password-strength-label">Fortaleza de la contraseña</p><label class="field-label" for="password-confirm">Confirmar nueva contraseña</label><div class="password-field-control"><input id="password-confirm" type="password" autocomplete="new-password" minlength="10" maxlength="128"><button type="button" data-toggle-password="password-confirm" aria-label="Mostrar confirmación de contraseña">Mostrar</button></div><button type="button" class="button button-secondary button-full" id="change-password">Cambiar contraseña</button><p class="field-note security-status" id="password-change-status" aria-live="polite"></p><p class="field-note">Se cerrarán las demás sesiones activas después del cambio.</p></section>
+                  </div>
+                  <section class="profile-security-panel profile-security-wide"><div class="profile-security-heading"><div><h4>Autenticación en dos pasos (TOTP)</h4><p>Usa Google Authenticator, Authy u otra aplicación compatible con códigos temporales.</p></div><span class="profile-status-pill" id="totp-status">Consultando estado…</span></div><button class="button button-secondary" id="totp-enable-open" type="button">Configurar aplicación autenticadora</button>
+                    <div id="totp-setup-panel" class="totp-setup-panel" hidden><div class="totp-password-step"><label class="field-label" for="totp-current-password">Confirma tu contraseña</label><div class="password-field-control"><input id="totp-current-password" type="password" autocomplete="current-password"><button type="button" data-toggle-password="totp-current-password" aria-label="Mostrar contraseña">Mostrar</button></div><button type="button" class="button button-secondary" id="totp-begin">Generar clave de configuración</button></div><div id="totp-secret-wrap" hidden><p class="field-note">Añade una cuenta manualmente en tu aplicación autenticadora y escribe la clave secreta:</p><code id="totp-secret"></code><a id="totp-manual-uri" href="#" rel="nofollow">Abrir enlace de configuración compatible</a><label class="field-label" for="totp-setup-code">Código de 6 dígitos</label><input id="totp-setup-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000"><button type="button" class="button button-primary" id="totp-confirm">Activar autenticación en dos pasos</button></div><p class="field-note security-status" id="totp-setup-status" role="status"></p></div>
+                    <div id="totp-backup-codes" class="totp-backup-codes" hidden><h4>Códigos de respaldo</h4><p>Se muestran una sola vez. Guárdalos en un lugar seguro; cada código solo sirve una vez.</p><pre id="totp-backup-list"></pre><div class="totp-backup-actions"><button type="button" class="button button-secondary" id="totp-backup-copy">Copiar códigos</button><button type="button" class="button button-secondary" id="totp-backup-download">Descargar .txt</button></div><button type="button" class="text-action" id="totp-backup-dismiss">Ya los guardé</button></div>
+                    <div class="profile-security-grid profile-factor-grid"><div><strong>Passkeys</strong><p class="field-note">No están habilitadas en esta versión de la aplicación.</p></div><div><strong>SMS como segundo factor</strong><p class="field-note">No configurado. El teléfono no se marcará como verificado.</p></div></div>
+                    <div id="totp-disable-panel" class="totp-setup-panel" hidden><h4>Desactivar TOTP</h4><label class="field-label" for="totp-disable-current-password">Contraseña actual</label><div class="password-field-control"><input id="totp-disable-current-password" type="password" autocomplete="current-password"><button type="button" data-toggle-password="totp-disable-current-password" aria-label="Mostrar contraseña">Mostrar</button></div><label class="field-label" for="totp-disable-code">Código de la aplicación o respaldo</label><input id="totp-disable-code" type="text" autocomplete="one-time-code" maxlength="16"><button class="button button-danger-soft" id="totp-disable" type="button">Desactivar 2FA</button><p class="field-note security-status" id="totp-disable-status"></p></div>
+                    <button type="button" class="button button-danger-soft" id="totp-disable-open" hidden>Desactivar autenticación en dos pasos</button>
+                  </section>
+                  <section class="profile-security-panel profile-security-wide"><div class="profile-security-heading"><div><h4>Sesiones activas</h4><p>Dispositivos que han iniciado sesión con tu cuenta.</p></div><button type="button" class="button button-secondary button-small" id="sessions-refresh">Actualizar</button></div><div id="active-session-list" class="active-session-list" aria-live="polite" aria-relevant="additions text"><p class="field-note">Cargando sesiones…</p></div><button type="button" class="button button-danger-soft" id="revoke-other-sessions">Cerrar todas las demás sesiones</button></section>
+                </section>
+                <section class="profile-tab-panel" id="profile-panel-notifications" role="tabpanel" aria-labelledby="profile-tab-notifications" data-profile-panel="notifications" hidden>
+                  <div class="profile-section-heading"><div><span class="section-kicker">PREFERENCIAS</span><h3>Notificaciones y apariencia</h3><p>Elige qué categorías deseas recibir. La disponibilidad del canal depende de que el servicio de entrega esté configurado.</p></div></div>
+                  <section class="profile-preference-card"><h4>Apariencia</h4><label class="field-label" for="theme-select">Tema de color</label><select id="theme-select"><option value="system">Automático (según el sistema)</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></section>
+                  <section class="profile-preference-card"><h4>Preferencias de notificación</h4><div class="notification-matrix-wrap"><table class="notification-matrix"><thead><tr><th scope="col">Categoría</th><th scope="col">Correo</th><th scope="col">Push</th><th scope="col">SMS</th></tr></thead><tbody><tr><th scope="row">Seguridad</th><td><input id="pref-email-security" type="checkbox" checked disabled aria-label="Correo de seguridad obligatorio"></td><td><input id="pref-push-security" type="checkbox" aria-label="Preferencia Push (entrega no configurada)"><small>No configurado</small></td><td><input id="pref-sms-security" type="checkbox" aria-label="Preferencia SMS (entrega no configurada)"><small>No configurado</small></td></tr><tr><th scope="row">Actividad de cuenta</th><td><input id="pref-email-account-activity" type="checkbox" aria-label="Correo de actividad de cuenta"></td><td><input id="pref-push-account-activity" type="checkbox" aria-label="Preferencia Push (entrega no configurada)"><small>No configurado</small></td><td><input id="pref-sms-account-activity" type="checkbox" aria-label="Preferencia SMS (entrega no configurada)"><small>No configurado</small></td></tr><tr><th scope="row">Novedades y marketing</th><td><input id="pref-email-product-updates" type="checkbox" aria-label="Correo de novedades y marketing"></td><td><input id="pref-push-product-updates" type="checkbox" aria-label="Preferencia Push (entrega no configurada)"><small>No configurado</small></td><td><input id="pref-sms-product-updates" type="checkbox" aria-label="Preferencia SMS (entrega no configurada)"><small>No configurado</small></td></tr></tbody></table></div><p class="field-note">Las preferencias se almacenan en tu cuenta. Push y SMS aún no tienen un proveedor de entrega configurado; el correo de actividad y marketing tampoco se envía hasta integrar sus automatizaciones. El correo de seguridad se mantiene habilitado.</p></section>
+                  <button type="button" class="button button-primary" id="save-notification-preferences">Guardar preferencias de notificación</button><p class="field-note security-status" id="notification-preferences-status" role="status"></p>
+                </section>
+                <section class="profile-tab-panel" id="profile-panel-danger" role="tabpanel" aria-labelledby="profile-tab-danger" data-profile-panel="danger" hidden>
+                  <div class="profile-section-heading"><div><span class="section-kicker">ZONA DE PELIGRO</span><h3>Gestión de cuenta</h3><p>Estas acciones afectan a la información asociada a tu cuenta.</p></div></div>
+                  <section class="profile-danger-action"><div><h4>Exportar mis datos</h4><p>Descarga una copia de tu información personal, actividad, preferencias y datos guardados. No incluye contraseñas ni credenciales.</p></div><button type="button" class="button button-secondary" id="profile-export-data">Descargar mis datos</button></section>
+                  <section class="profile-danger-action"><div><h4>Centro de privacidad</h4><p>Consulta el inventario, administra elementos y revisa los datos locales y sincronizados.</p></div><button type="button" class="button button-secondary" id="profile-open-data">Abrir «Mis datos»</button></section>
+                  <section class="profile-danger-action is-destructive"><div><h4>Eliminar cuenta</h4><p>El borrado es permanente y no se puede deshacer. Se solicitará tu contraseña actual y escribir ELIMINAR para confirmar.</p></div><button type="button" class="button button-danger-soft" id="profile-delete-account">Eliminar cuenta y datos</button></section>
                 </section>
               </div>
             </section>
-            <section class="surface settings-card"><div class="settings-card-heading"><span class="settings-icon">◐</span><div><h2>Apariencia</h2><p>Elige cómo quieres ver la aplicación.</p></div></div><label class="field-label" for="theme-select">Tema de color</label><select id="theme-select"><option value="system">Seguir el sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></section>
             <section class="surface settings-card"><div class="settings-card-heading"><span class="settings-icon">123</span><div><h2>Formato numérico</h2><p>Controla cuántos decimales se muestran.</p></div></div><label class="field-label" for="precision-select">Decimales de presentación</label><select id="precision-select"><option value="6">6 decimales</option><option value="8">8 decimales</option><option value="10">10 decimales</option><option value="12">12 decimales</option><option value="15">15 decimales</option><option value="20">20 decimales</option><option value="24">24 decimales</option></select><p class="field-note">La precisión de presentación no modifica los valores internos exactos.</p></section>
             <section class="surface settings-card"><div class="settings-card-heading"><span class="settings-icon">∠</span><div><h2>Modo científico</h2><p>Configura el sistema angular predeterminado.</p></div></div><label class="field-label" for="angle-select">Unidad angular</label><select id="angle-select"><option value="DEG">Grados (DEG)</option><option value="RAD">Radianes (RAD)</option></select></section>
-            <section class="surface settings-card"><div class="settings-card-heading"><span class="settings-icon">☁</span><div><h2>Datos y sincronización</h2><p>Tu historial local permanece disponible sin conexión.</p></div></div><div class="sync-status"><span class="status-dot"></span><span id="sync-status-text">Guardado en este dispositivo</span></div><label class="sync-checkbox"><input id="sync-enabled" type="checkbox"> Sincronizar automáticamente al completar cambios</label><p class="field-note">Solo se activa después de iniciar sesión y aceptar la combinación o importación inicial.</p><button type="button" class="button button-secondary button-full" id="settings-account">Administrar cuenta y sincronización</button></section>
+            <section class="surface settings-card"><div class="settings-card-heading"><span class="settings-icon">☁</span><div><h2>Datos y sincronización</h2><p>Tu historial local permanece disponible sin conexión.</p></div></div><div class="sync-status"><span class="status-dot"></span><span id="sync-status-text">Guardado en este dispositivo</span></div><p class="field-note">Última sincronización: <strong id="settings-last-sync">Todavía no se ha sincronizado.</strong></p><label class="sync-checkbox"><input id="sync-enabled" type="checkbox"> Sincronizar automáticamente al completar cambios</label><p class="field-note">Puedes seleccionar qué módulos se sincronizan, revisar cambios pendientes y resolver diferencias entre dispositivos.</p><button type="button" class="button button-secondary button-full" id="sync-manager-open">Abrir centro de sincronización</button><button type="button" class="button button-ghost button-full" id="settings-account">Administrar cuenta</button></section>
             <div class="settings-actions"><button type="button" class="button button-ghost" id="discard-settings" hidden>Descartar cambios</button><button type="submit" class="button button-primary">Guardar preferencias</button></div>
           </form>
         </section>
       </div>
-      <footer class="app-footer"><span>Calculadora <span class="footer-version">v1.0</span></span><span>Las operaciones locales no requieren una cuenta.</span></footer>
+      <footer class="app-footer" aria-label="Pie de página de Calculadora">
+        <div class="app-footer-inner">
+          <a class="app-footer-brand" href="./index.html?view=calculator" data-view="calculator" aria-label="Ir al inicio de Calculadora">
+            <span class="app-footer-brand-mark" aria-hidden="true">ƒ</span>
+            <span class="app-footer-brand-copy"><strong>Calculadora</strong><small>v1.24.1</small></span>
+          </a>
+          <p class="app-footer-note">Las operaciones locales no requieren una cuenta.</p>
+          <nav class="app-footer-nav" aria-label="Enlaces del pie de página">
+            <a href="https://github.com/DeividD11/Calculadora/blob/main/README.md" target="_blank" rel="noopener noreferrer">Ayuda</a>
+            <a href="./terms.html" data-legal-link="terms" target="_self">Términos</a>
+            <a href="./privacy-policy.html" data-legal-link="privacy" target="_self">Privacidad</a>
+            <a href="./index.html?view=privacy" data-view="privacy">Mis datos</a>
+          </nav>
+          <span class="app-footer-copyright">© <span id="footer-year">2026</span> Calculadora</span>
+        </div>
+      </footer>
     </main>
   </div>
 
+  <dialog class="command-modal" id="global-search-modal" aria-labelledby="global-search-title">
+    <div class="command-modal-head"><div><span class="section-kicker">NAVEGACIÓN RÁPIDA</span><h2 id="global-search-title">Buscar en Calculadora</h2></div><button type="button" class="icon-button" data-close-dialog="global-search-modal" aria-label="Cerrar búsqueda">×</button></div>
+    <label class="global-search-field"><span aria-hidden="true">⌕</span><input id="global-search-input" type="search" autocomplete="off" placeholder="Busca una sección o acción…" aria-label="Buscar secciones y acciones"><kbd>Esc</kbd></label>
+    <div class="global-search-results" id="global-search-results" role="listbox" aria-label="Resultados de búsqueda"></div>
+    <p class="command-modal-hint"><kbd>Ctrl</kbd> + <kbd>K</kbd> para abrir · <kbd>Esc</kbd> para cerrar</p>
+  </dialog>
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog class="modal modal-small profile-confirm-modal" id="profile-confirm-modal" aria-labelledby="profile-confirm-title">
+    <div class="modal-heading"><span class="modal-symbol">!</span><span class="section-kicker">CONFIRMACIÓN</span><h2 id="profile-confirm-title">¿Continuar?</h2><p id="profile-confirm-message">Hay cambios sin guardar.</p></div>
+    <div class="account-actions"><button type="button" class="button button-secondary button-full" id="profile-confirm-cancel">Seguir editando</button><button type="button" class="button button-danger-soft button-full" id="profile-confirm-accept">Descartar cambios</button></div>
+  </dialog>
+
+
+  <dialog class="modal modal-small privacy-delete-modal" id="privacy-delete-account-modal" aria-labelledby="privacy-delete-account-title">
+    <form method="dialog"><button class="modal-close" aria-label="Cerrar" value="close">×</button></form>
+    <div class="modal-heading"><span class="modal-symbol">!</span><span class="section-kicker">ELIMINACIÓN DEFINITIVA</span><h2 id="privacy-delete-account-title">Eliminar cuenta y datos</h2><p>Esta acción es permanente. Se borrarán tus datos de la cuenta y sus archivos asociados; las demás sesiones quedarán invalidadas. No se puede recuperar la información después de completar el proceso.</p></div>
+    <form id="privacy-delete-account-form" class="privacy-delete-form">
+      <div class="privacy-delete-field"><label class="field-label" for="privacy-delete-account-password">Confirma tu contraseña actual</label><div class="password-field-control"><input id="privacy-delete-account-password" class="privacy-form-control" type="password" autocomplete="current-password" maxlength="128" required><button type="button" data-toggle-password="privacy-delete-account-password" aria-label="Mostrar contraseña">Mostrar</button></div></div>
+      <div class="privacy-delete-field"><label class="field-label" for="privacy-delete-account-phrase">Escribe exactamente ELIMINAR MI CUENTA</label><input id="privacy-delete-account-phrase" class="privacy-form-control" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required></div>
+      <p id="privacy-delete-account-status" class="field-note" role="status" aria-live="polite">Para continuar, confirma tu contraseña y escribe exactamente ELIMINAR MI CUENTA.</p>
+      <div class="template-modal-actions"><button class="button button-secondary" type="button" data-close-dialog="privacy-delete-account-modal">Cancelar</button><button class="button button-danger" id="privacy-delete-account-confirm" type="submit" disabled>Eliminar cuenta definitivamente</button></div>
+    </form>
+  </dialog>
 
   <dialog class="modal" id="account-modal" aria-labelledby="account-modal-title">
     <form method="dialog"><button class="modal-close" aria-label="Cerrar" value="close">×</button></form>
-    <div class="modal-heading"><span class="modal-symbol">◎</span><span class="section-kicker">CUENTA Y SINCRONIZACIÓN</span><h2 id="account-modal-title">Tus cálculos, en tus dispositivos</h2><p>Inicia sesión para sincronizar el historial, favoritos y preferencias. La calculadora funciona también sin cuenta.</p></div>
+    <div class="modal-heading"><span class="modal-symbol">◎</span><span class="section-kicker">CUENTA Y SINCRONIZACIÓN</span><h2 id="account-modal-title">Tus cálculos, en tus dispositivos</h2><p>Inicia sesión para sincronizar el historial, favoritos, plantillas y preferencias. La calculadora funciona también sin cuenta.</p></div>
     <div class="account-feedback" id="account-feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
     <div class="auth-tabs" id="auth-tabs" role="tablist"><button type="button" class="auth-tab is-active" data-auth-tab="login" role="tab" aria-selected="true">Iniciar sesión</button><button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">Crear cuenta</button></div>
-    <form class="auth-form" id="auth-form">
-      <label class="field-label" for="auth-email">Correo electrónico</label><input id="auth-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="tu@correo.com">
-      <label class="field-label" for="auth-password">Contraseña</label><input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128" placeholder="Mínimo 10 caracteres">
-      <div id="confirm-password-wrap" hidden><label class="field-label" for="auth-confirm-password">Confirmar contraseña</label><input id="auth-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128" placeholder="Repite tu contraseña"></div>
-      <button type="submit" class="button button-primary button-full" id="auth-submit">Iniciar sesión</button>
-      <button type="button" class="text-action reset-link" id="forgot-password">¿Olvidaste tu contraseña?</button>
+    <form class="auth-form" id="auth-form" novalidate>
+      <div class="auth-register-only" id="auth-name-wrap" hidden>
+        <label class="field-label" for="auth-name">Nombre completo</label>
+        <input id="auth-name" name="displayName" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Tu nombre y apellido" disabled>
+        <p class="field-error" id="auth-name-error" role="alert" hidden></p>
+      </div>
+      <div class="auth-field" id="auth-email-field">
+        <label class="field-label" for="auth-email">Correo electrónico</label>
+        <input id="auth-email" name="email" type="email" autocomplete="username" required maxlength="254" placeholder="tu@correo.com" inputmode="email" autocapitalize="none" spellcheck="false" aria-describedby="auth-email-error">
+        <p class="field-error" id="auth-email-error" role="alert" hidden></p>
+      </div>
+      <div class="auth-field" id="auth-password-field">
+        <label class="field-label" for="auth-password">Contraseña</label>
+        <div class="auth-password-control">
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Tu contraseña" aria-describedby="auth-password-error auth-password-requirements">
+          <button type="button" class="auth-password-toggle" id="auth-password-toggle" aria-label="Mostrar contraseña" aria-pressed="false" title="Mostrar contraseña"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+        </div>
+        <p class="field-error" id="auth-password-error" role="alert" hidden></p>
+        <div class="auth-password-requirements" id="auth-password-requirements" hidden aria-label="Requisitos de contraseña">
+          <span class="auth-requirements-title">La contraseña debe incluir:</span>
+          <ul>
+            <li data-password-rule="length"><span aria-hidden="true">○</span> 10 caracteres como mínimo</li>
+            <li data-password-rule="uppercase"><span aria-hidden="true">○</span> Una letra mayúscula</li>
+            <li data-password-rule="lowercase"><span aria-hidden="true">○</span> Una letra minúscula</li>
+            <li data-password-rule="number"><span aria-hidden="true">○</span> Un número</li>
+            <li data-password-rule="symbol"><span aria-hidden="true">○</span> Un símbolo o signo de puntuación</li>
+          </ul>
+        </div>
+      </div>
+      <div class="auth-login-only auth-login-controls" id="auth-login-controls">
+        <label class="auth-remember" for="auth-remember">
+          <input id="auth-remember" name="rememberMe" type="checkbox" value="true">
+          <span>Mantener sesión iniciada en este dispositivo</span>
+        </label>
+        <button type="button" class="text-action reset-link" id="forgot-password">¿Olvidaste tu contraseña?</button>
+      </div>
+      <div class="auth-login-only auth-passwordless-actions" id="auth-passwordless-actions">
+        <button type="button" class="text-action" id="auth-passwordless-start">Acceder con un código enviado a mi correo</button>
+      </div>
+      <section class="auth-passwordless-panel" id="auth-passwordless-panel" hidden aria-labelledby="auth-passwordless-title">
+        <div class="auth-passwordless-heading">
+          <strong id="auth-passwordless-title">Acceso con código de un solo uso</strong>
+          <p>Enviaremos un código de seis dígitos al correo. Caduca en 10 minutos y solo puede utilizarse una vez.</p>
+        </div>
+        <label class="field-label" for="auth-passwordless-code">Código de acceso</label>
+        <input id="auth-passwordless-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" aria-describedby="auth-passwordless-status">
+        <p class="auth-passwordless-status" id="auth-passwordless-status" role="status" aria-live="polite"></p>
+        <div class="auth-passwordless-buttons">
+          <button type="button" class="button button-primary" id="auth-passwordless-verify">Verificar y entrar</button>
+          <button type="button" class="button button-secondary" id="auth-passwordless-send">Enviar otro código</button>
+        </div>
+        <button type="button" class="text-action" id="auth-passwordless-cancel">Volver al acceso con contraseña</button>
+      </section>
+      <section class="auth-passwordless-panel auth-twofactor-panel" id="auth-twofactor-panel" hidden aria-labelledby="auth-twofactor-title"><div class="auth-passwordless-heading"><strong id="auth-twofactor-title">Verificación en dos pasos</strong><p>Tu cuenta requiere un código de tu aplicación autenticadora o uno de tus códigos de respaldo.</p></div><label class="field-label" for="auth-twofactor-code">Código de verificación o respaldo</label><input id="auth-twofactor-code" type="text" inputmode="text" autocomplete="one-time-code" maxlength="16" placeholder="Código de 6 dígitos o respaldo"><p class="auth-passwordless-status" id="auth-twofactor-status" role="status" aria-live="polite"></p><div class="auth-passwordless-buttons"><button type="button" class="button button-primary" id="auth-twofactor-verify">Verificar y entrar</button><button type="button" class="button button-secondary" id="auth-twofactor-cancel">Cancelar</button></div></section>
+      <p class="auth-general-error" id="auth-general-error" role="alert" hidden></p>
+      <div class="auth-register-only auth-consent-wrap" id="auth-consent-wrap" hidden>
+        <label class="auth-consent" for="auth-terms">
+          <input id="auth-terms" name="termsAccepted" type="checkbox" required disabled>
+          <span>He leído y acepto los <a href="./terms.html?restore=account-modal" data-legal-link="terms" target="_self">Términos de servicio</a> y la <a href="./privacy-policy.html?restore=account-modal" data-legal-link="privacy" target="_self">Política de privacidad</a>.</span>
+        </label>
+        <p class="field-error" id="auth-terms-error" role="alert" hidden></p>
+      </div>
+      <div class="auth-honeypot" aria-hidden="true">
+        <label for="auth-website">Deja este campo vacío</label>
+        <input id="auth-website" name="website" type="text" tabindex="-1" autocomplete="off" inputmode="none">
+      </div>
+      <button type="submit" class="button button-primary button-full auth-submit" id="auth-submit">
+        <span class="auth-submit-spinner" id="auth-submit-spinner" aria-hidden="true" hidden></span>
+        <span id="auth-submit-label">Iniciar sesión</span>
+      </button>
+      <div class="auth-login-only auth-register-link" id="auth-register-link">
+        <span>¿No tienes cuenta?</span>
+        <button type="button" class="text-action" id="auth-switch-register">Regístrate</button>
+      </div>
       <p class="auth-note">La cuenta utiliza autenticación propia del proyecto. No se utiliza Supabase Auth.</p>
     </form>
-    <div class="account-signed-in" id="account-signed-in" hidden><div class="signed-user"><span class="avatar avatar-large" id="signed-avatar"><img id="signed-avatar-image" alt="" hidden><span id="signed-avatar-initial">U</span></span><div><strong id="signed-email">usuario@correo.com</strong><small>Sesión personalizada activa</small></div></div><p class="field-note">Al iniciar sesión, puedes importar tu historial local o mantener separados los datos de este dispositivo.</p><div class="account-actions"><button class="button button-primary button-full" id="sync-now" type="button">Sincronizar mis datos</button><button class="button button-secondary button-full" id="logout-button" type="button">Cerrar sesión</button></div></div>
+    <div class="account-signed-in" id="account-signed-in" hidden><div class="signed-user"><span class="avatar avatar-large" id="signed-avatar"><img id="signed-avatar-image" alt="" hidden><span id="signed-avatar-initial">U</span></span><div><strong id="signed-email">usuario@correo.com</strong><small>Sesión personalizada activa</small></div></div><p class="field-note">Al iniciar sesión, puedes importar tu historial, favoritos y plantillas locales o mantener separados los datos de este dispositivo.</p><div class="account-actions"><button class="button button-primary button-full" id="sync-now" type="button">Sincronizar mis datos</button><button class="button button-secondary button-full" id="logout-button" type="button">Cerrar sesión</button></div></div>
   </dialog>
 
   <dialog class="modal" id="import-modal" aria-labelledby="import-modal-title">
-    <div class="modal-heading"><span class="modal-symbol">⇄</span><span class="section-kicker">PRIMERA SINCRONIZACIÓN</span><h2 id="import-modal-title">¿Qué hacemos con tus cálculos locales?</h2><p>Hay operaciones guardadas en este dispositivo. Elige cómo iniciar tu historial en la nube.</p></div>
-    <div class="import-options"><button type="button" class="import-option" data-import="merge"><strong>Combinar historiales</strong><span>Importar los cálculos locales y conservar los que ya están en la cuenta.</span></button><button type="button" class="import-option" data-import="cloud"><strong>Usar solo la cuenta</strong><span>Descargar el historial en la nube a este dispositivo sin importar el local.</span></button><button type="button" class="import-option" data-import="local"><strong>Mantenerlos separados</strong><span>No importar ni reemplazar los datos locales.</span></button></div>
+    <div class="modal-heading"><span class="modal-symbol">⇄</span><span class="section-kicker">PRIMERA SINCRONIZACIÓN</span><h2 id="import-modal-title">¿Qué hacemos con tus cálculos locales?</h2><p>Hay datos guardados en este dispositivo. Elige cómo iniciar tu historial, favoritos y plantillas en la nube.</p></div>
+    <div class="import-options"><button type="button" class="import-option" data-import="merge"><strong>Combinar historiales</strong><span>Importar los cálculos, favoritos y plantillas locales y conservar los que ya están en la cuenta.</span></button><button type="button" class="import-option" data-import="cloud"><strong>Usar solo la cuenta</strong><span>Descargar el historial, favoritos y plantillas de la cuenta sin importar los datos locales.</span></button><button type="button" class="import-option" data-import="local"><strong>Mantenerlos separados</strong><span>No importar ni reemplazar los datos locales.</span></button></div>
+  </dialog>
+
+  <dialog class="modal sync-manager-modal" id="sync-manager-modal" aria-labelledby="sync-manager-title">
+    <form method="dialog"><button class="modal-close" aria-label="Cerrar" value="close">×</button></form>
+    <div class="modal-heading"><span class="modal-symbol">⇄</span><span class="section-kicker">ESTADO MULTIDISPOSITIVO</span><h2 id="sync-manager-title">Centro de sincronización</h2><p>Los cambios se guardan localmente de inmediato. Puedes elegir qué compartir con tu cuenta y resolver modificaciones simultáneas.</p></div>
+    <section class="sync-overview surface-raised"><div class="sync-overview-status"><span class="status-dot"></span><strong id="sync-center-status">Solo en este dispositivo</strong></div><div class="sync-overview-metrics"><div><small>Última sincronización</small><strong id="sync-last-sync">Todavía no hay una sincronización completada.</strong></div><div><small>Cambios pendientes</small><strong id="sync-pending-count">0</strong></div><div><small>Conflictos</small><strong id="sync-conflict-count">0</strong></div></div><p id="sync-pending-hint" class="field-note">Los cambios locales están disponibles sin conexión.</p></section>
+    <section class="sync-manager-section"><div class="sync-section-heading"><div><h3>Información que se sincroniza</h3><p>La selección se guarda en este dispositivo.</p></div><span id="sync-selection-summary" class="sync-selection-summary">5 de 5 módulos</span></div>
+      <div class="sync-module-options" id="sync-module-options">
+        <label><input type="checkbox" data-sync-module="history" checked><span><strong>Historial</strong><small>Operaciones, etiquetas y metadatos.</small><small data-sync-origin>Este dispositivo: 0 · Cuenta: 0</small></span></label>
+        <label><input type="checkbox" data-sync-module="favorites" checked><span><strong>Favoritos y colecciones</strong><small>Elementos guardados y sus grupos.</small><small data-sync-origin>Este dispositivo: 0 · Cuenta: 0</small></span></label>
+        <label><input type="checkbox" data-sync-module="projects" checked><span><strong>Proyectos y cuadernos</strong><small>Secciones, notas, cálculos y escenarios.</small><small data-sync-origin>Este dispositivo: 0 · Cuenta: 0</small></span></label>
+        <label><input type="checkbox" data-sync-module="tools" checked><span><strong>Herramientas guardadas</strong><small>Plantillas, gráficas y análisis estadísticos.</small><small data-sync-origin>Este dispositivo: 0 · Cuenta: 0</small></span></label>
+        <label><input type="checkbox" data-sync-module="preferences" checked><span><strong>Preferencias</strong><small>Tema, precisión y ajustes compatibles.</small><small data-sync-origin>Este dispositivo: 0 · Cuenta: 0</small></span></label>
+      </div>
+      <button type="button" class="button button-primary button-full" id="sync-retry">Sincronizar ahora</button>
+    </section>
+    <section class="sync-manager-section"><div class="sync-section-heading"><div><h3>Cambios pendientes</h3><p>Origen local y destino de la cuenta.</p></div></div><ul class="sync-changes-list" id="sync-pending-list"><li class="sync-empty">No hay cambios pendientes.</li></ul></section>
+    <section class="sync-manager-section"><div class="sync-section-heading"><div><h3>Conflictos por resolver</h3><p>Compara ambas versiones antes de decidir.</p></div></div><div class="sync-conflicts-list" id="sync-conflicts-list"><p class="sync-empty">No hay conflictos por resolver.</p></div></section>
+    <section class="sync-manager-section"><div class="sync-section-heading"><div><h3>Historial de sincronizaciones</h3><p>Actividad reciente de tus dispositivos.</p></div></div><ul class="sync-events-list" id="sync-events-list"><li class="sync-empty">Todavía no hay eventos registrados.</li></ul></section>
+    <div class="sync-manager-footer"><button type="button" class="button button-secondary" data-close-dialog="sync-manager-modal">Cerrar</button></div>
   </dialog>
 
   <dialog class="modal modal-small" id="email-change-modal" aria-labelledby="email-change-confirm-title">
@@ -250,7 +742,7 @@
 
   <dialog class="modal modal-small" id="reset-modal" aria-labelledby="reset-title">
     <div class="modal-heading"><span class="section-kicker">NUEVA CONTRASEÑA</span><h2 id="reset-title">Actualiza tu contraseña</h2><p>Elige una contraseña de al menos 10 caracteres. El enlace solo se puede utilizar una vez.</p></div>
-    <form id="reset-form" class="auth-form"><input type="hidden" id="reset-token"><label class="field-label" for="reset-password">Nueva contraseña</label><input id="reset-password" type="password" autocomplete="new-password" required minlength="10" maxlength="128"><label class="field-label" for="reset-confirm-password">Confirmar contraseña</label><input id="reset-confirm-password" type="password" autocomplete="new-password" required minlength="10" maxlength="128"><button class="button button-primary button-full" id="reset-submit" type="submit">Actualizar contraseña</button></form>
+    <form id="reset-form" class="auth-form"><input type="hidden" id="reset-token"><label class="field-label" for="reset-password">Nueva contraseña</label><div class="password-field-control"><input id="reset-password" type="password" autocomplete="new-password" required minlength="10" maxlength="128"><button type="button" data-toggle-password="reset-password" aria-label="Mostrar contraseña">Mostrar</button></div><label class="field-label" for="reset-confirm-password">Confirmar contraseña</label><div class="password-field-control"><input id="reset-confirm-password" type="password" autocomplete="new-password" required minlength="10" maxlength="128"><button type="button" data-toggle-password="reset-confirm-password" aria-label="Mostrar contraseña">Mostrar</button></div><button class="button button-primary button-full" id="reset-submit" type="submit">Actualizar contraseña</button></form>
   </dialog>
 
   <dialog class="modal modal-small" id="recovery-modal" aria-labelledby="recovery-title">
@@ -258,5 +750,138 @@
     <div class="modal-heading"><span class="section-kicker">RECUPERACIÓN SEGURA</span><h2 id="recovery-title">Restablecer contraseña</h2><p>Te enviaremos las instrucciones si el correo está asociado a una cuenta.</p></div>
     <form id="recovery-form" class="auth-form"><label class="field-label" for="recovery-email">Correo electrónico</label><input id="recovery-email" type="email" autocomplete="email" required placeholder="tu@correo.com"><button class="button button-primary button-full" type="submit">Enviar instrucciones</button></form>
   </dialog>
+
+  <dialog class="modal template-modal" id="template-editor-modal" aria-labelledby="template-editor-title">
+    <form id="template-editor-form" class="template-modal-form">
+      <div class="modal-heading"><span class="modal-symbol">ƒ(x)</span><span class="section-kicker">DISEÑADOR DE FÓRMULAS</span><h2 id="template-editor-title">Crear plantilla</h2><p id="template-editor-description">Escribe una fórmula; sus identificadores se convertirán en campos rellenables.</p></div>
+      <input type="hidden" id="template-id">
+      <div class="template-editor-grid">
+        <label class="field-label">Nombre<input id="template-name" type="text" maxlength="80" required placeholder="Ej. Costo de materiales"></label>
+        <label class="field-label">Categoría<input id="template-category" type="text" maxlength="60" list="template-category-suggestions" value="General" placeholder="General, Construcción, Estudio…"><datalist id="template-category-suggestions"><option value="Compras"><option value="Construcción"><option value="Educación"><option value="Finanzas"><option value="Medidas"><option value="Trabajo"></datalist></label>
+        <label class="field-label template-editor-wide">Descripción<input id="template-description" type="text" maxlength="500" placeholder="Para qué sirve esta fórmula"></label>
+        <label class="field-label template-editor-wide">Fórmula<input id="template-formula" type="text" maxlength="512" required autocomplete="off" spellcheck="false" placeholder="(material + mano_obra) * (1 + margen)"><small>Usa identificadores sin espacios para las variables. Operadores: +, −, ×, ÷, %, potencias y funciones científicas compatibles.</small></label>
+        <label class="field-label">Unidad del resultado<input id="template-result-unit" type="text" maxlength="24" placeholder="Ej. COP, m², kg"></label>
+      </div>
+      <p id="template-formula-status" class="field-note template-formula-status" aria-live="polite"></p>
+      <div class="template-variable-heading"><div><h3>Variables detectadas</h3><p>Personaliza el nombre, la descripción, la unidad y los valores predeterminados.</p></div><span id="template-variable-count">0 variables</span></div>
+      <div id="template-variable-fields" class="template-variable-fields"><div class="template-variable-empty">Escribe una fórmula para detectar sus variables.</div></div>
+      <div class="template-modal-actions"><button class="button button-secondary" type="button" data-close-dialog="template-editor-modal">Cancelar</button><button class="button button-primary" type="submit">Guardar plantilla</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-small template-runner-modal" id="template-runner-modal" aria-labelledby="template-runner-title">
+    <form id="template-runner-form">
+      <div class="modal-heading"><span class="modal-symbol">ƒ(x)</span><span class="section-kicker">EJECUTAR PLANTILLA</span><h2 id="template-runner-title">Plantilla</h2><p id="template-runner-description"></p></div>
+      <input type="hidden" id="template-runner-id">
+      <div class="template-runner-formula"><span class="section-kicker">FÓRMULA</span><code id="template-runner-formula"></code></div>
+      <div id="template-runner-fields" class="template-runner-fields"></div>
+      <div id="template-runner-result" aria-live="polite"></div>
+      <div class="template-modal-actions"><button class="button button-secondary" type="button" data-close-dialog="template-runner-modal">Cerrar</button><button class="button button-primary" type="submit" id="template-runner-submit">Calcular y guardar</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-small template-import-modal" id="template-import-modal" aria-labelledby="template-import-title">
+    <form id="template-import-form">
+      <div class="modal-heading"><span class="modal-symbol">↗</span><span class="section-kicker">PLANTILLA COMPARTIDA</span><h2 id="template-import-title">Importar plantilla</h2><p>Pega el enlace compartido o el código de la plantilla. Revisa su fórmula antes de guardarla.</p></div>
+      <label class="field-label" for="template-import-code">Enlace o código<input id="template-import-code" type="text" maxlength="16000" required autocomplete="off" placeholder="https://…?template=…"></label>
+      <div id="template-import-preview" class="template-import-preview" hidden></div>
+      <div class="template-modal-actions"><button class="button button-secondary" type="button" data-close-dialog="template-import-modal">Cancelar</button><button class="button button-primary" type="submit" id="template-import-submit">Importar plantilla</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-small project-editor-modal" id="project-editor-modal" aria-labelledby="project-editor-title">
+    <form id="project-editor-form">
+      <div class="modal-heading"><span class="modal-symbol">▤</span><span class="section-kicker">CUADERNO DE TRABAJO</span><h2 id="project-editor-title">Crear proyecto</h2><p>Define el contexto general que agrupará tus operaciones y notas.</p></div>
+      <input type="hidden" id="project-edit-id">
+      <label class="field-label" for="project-edit-name">Nombre del proyecto<input id="project-edit-name" type="text" maxlength="80" required placeholder="Ej. Remodelación de habitación"></label>
+      <label class="field-label" for="project-edit-description">Descripción<textarea id="project-edit-description" rows="3" maxlength="500" placeholder="Objetivo, alcance o contexto del trabajo"></textarea></label>
+      <div class="template-modal-actions"><button class="button button-secondary" type="button" data-close-dialog="project-editor-modal">Cancelar</button><button class="button button-primary" type="submit">Guardar proyecto</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal project-entry-modal" id="project-entry-modal" aria-labelledby="project-entry-modal-title">
+    <form id="project-entry-form">
+      <div class="modal-heading"><span class="modal-symbol">＋</span><span class="section-kicker">CONTENIDO DEL CUADERNO</span><h2 id="project-entry-modal-title">Añadir elemento</h2><p>Vincula un cálculo existente o crea una nota que explique una decisión.</p></div>
+      <input type="hidden" id="project-entry-id">
+      <div class="project-entry-form-grid">
+        <label class="field-label">Proyecto<select id="project-entry-project" required></select></label>
+        <label class="field-label">Sección<select id="project-entry-section" required></select></label>
+        <label class="field-label">Tipo de elemento<select id="project-entry-kind"><option value="calculation">Cálculo del historial</option><option value="note">Nota independiente</option></select></label>
+        <label class="field-label project-entry-record-field" id="project-entry-record-field">Operación que deseas guardar<select id="project-entry-record" required></select></label>
+        <label class="field-label project-entry-wide" id="project-entry-title-label" for="project-entry-title"><span id="project-entry-title-caption">Título del cálculo en el cuaderno</span><input id="project-entry-title" type="text" maxlength="80" required placeholder="Ej. Superficie del piso"></label>
+        <label class="field-label project-entry-wide">Descripción<input id="project-entry-description" type="text" maxlength="500" placeholder="Para qué se utiliza este resultado"></label>
+        <label class="field-label project-entry-wide">Nota<textarea id="project-entry-note" rows="3" maxlength="2000" placeholder="Supuestos, materiales, decisiones o pendientes"></textarea></label>
+        <div class="project-entry-amount-fields" id="project-entry-amount-fields">
+          <label class="field-label">Importe de referencia (opcional)<input id="project-entry-amount" type="number" step="any" min="-1000000000000" max="1000000000000" placeholder="0"></label>
+          <label class="field-label">Unidad<input id="project-entry-unit" type="text" maxlength="16" placeholder="COP, m², kg…"></label>
+          <label class="project-entry-summary-toggle"><input id="project-entry-include-total" type="checkbox"><span>Marcar como valor de referencia para el resumen</span></label>
+        </div>
+      </div>
+      <div class="template-modal-actions"><button class="button button-secondary" type="button" data-close-dialog="project-entry-modal">Cancelar</button><button class="button button-primary" type="submit">Guardar en el cuaderno</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal-small" id="project-section-modal" aria-labelledby="project-section-title">
+    <form id="project-section-form"><div class="modal-heading"><span class="modal-symbol">▤</span><span class="section-kicker">ORGANIZACIÓN</span><h2 id="project-section-title">Nueva sección</h2><p>Usa secciones para dividir el trabajo por etapas o categorías.</p></div><label class="field-label">Nombre de la sección<input id="project-section-name" type="text" maxlength="60" required placeholder="Ej. Materiales"></label><div class="template-modal-actions"><button class="button button-secondary" type="button" data-close-dialog="project-section-modal">Cancelar</button><button class="button button-primary" type="submit">Crear sección</button></div></form>
+  </dialog>
+
+  <dialog class="modal modal-small" id="project-scenario-modal" aria-labelledby="project-scenario-title">
+    <form id="project-scenario-form"><div class="modal-heading"><span class="modal-symbol">⇄</span><span class="section-kicker">COMPARAR ALTERNATIVAS</span><h2 id="project-scenario-title">Añadir escenario</h2><p>Registra un total con su unidad para comparar presupuestos o alternativas equivalentes.</p></div><input type="hidden" id="project-scenario-id"><label class="field-label">Nombre del escenario<input id="project-scenario-name" type="text" maxlength="60" required placeholder="Ej. Material estándar"></label><label class="field-label">Total estimado<input id="project-scenario-total" type="number" min="-1000000000000" max="1000000000000" step="any" placeholder="Ej. 1850000"></label><label class="field-label">Unidad o moneda<input id="project-scenario-unit" type="text" maxlength="16" placeholder="COP, USD, horas…"></label><label class="field-label">Nota<textarea id="project-scenario-note" rows="2" maxlength="500" placeholder="Supuestos de esta alternativa"></textarea></label><div class="template-modal-actions"><button class="button button-secondary" type="button" data-close-dialog="project-scenario-modal">Cancelar</button><button class="button button-primary" type="submit">Guardar escenario</button></div></form>
+  </dialog>
+
+  <dialog class="modal modal-small action-modal" id="action-modal" aria-labelledby="action-modal-title" aria-describedby="action-modal-description">
+    <form id="action-modal-form">
+      <div class="modal-heading"><span class="modal-symbol" id="action-modal-symbol">◎</span><span class="section-kicker">CONFIRMACIÓN</span><h2 id="action-modal-title">Confirmar acción</h2><p id="action-modal-description"></p></div>
+      <div id="action-modal-fields" class="action-modal-fields"></div>
+      <div class="template-modal-actions"><button class="button button-secondary" type="button" id="action-modal-cancel">Cancelar</button><button class="button button-primary" type="submit" id="action-modal-confirm">Confirmar</button></div>
+    </form>
+  </dialog>
+
+
+  <dialog class="modal data-transfer-modal" id="data-transfer-modal" aria-labelledby="data-transfer-title">
+    <div class="modal-heading"><span class="modal-symbol">⇄</span><span class="section-kicker">PORTABILIDAD DE DATOS</span><h2 id="data-transfer-title">Exportar e importar</h2><p>Prepara un archivo para respaldar tus datos o recuperarlos en otro dispositivo. No se incluyen credenciales ni sesiones.</p></div>
+    <div class="data-transfer-tabs" role="group" aria-label="Tipo de operación"><button type="button" class="is-active" data-transfer-tab="export" aria-pressed="true">Exportar</button><button type="button" data-transfer-tab="import" aria-pressed="false">Importar</button></div>
+    <section id="data-transfer-export-panel" class="data-transfer-panel">
+      <label class="field-label" for="data-transfer-scope">Información que deseas exportar</label>
+      <select id="data-transfer-scope" class="data-transfer-select">
+        <option value="all">Respaldo completo</option><option value="history">Historial</option><option value="favorites">Todos los favoritos</option><option value="collection">Una colección de favoritos</option><option value="projects">Todos los proyectos</option><option value="project">Un proyecto</option><option value="selected">Operaciones seleccionadas</option>
+      </select>
+      <label class="field-label" for="data-transfer-format">Formato del archivo</label>
+      <select id="data-transfer-format" class="data-transfer-select"><option value="json">JSON · respaldo restaurable</option><option value="csv">CSV · hoja de cálculo</option><option value="pdf">PDF · documento imprimible</option><option value="txt">Texto · documento sencillo</option></select>
+      <div class="data-transfer-options"><strong>Contenido del documento</strong>
+        <label><input type="checkbox" id="transfer-include-dates" checked><span>Incluir fechas y horas</span></label>
+        <label><input type="checkbox" id="transfer-include-expressions" checked><span>Incluir expresiones matemáticas</span></label>
+        <label><input type="checkbox" id="transfer-include-descriptions" checked><span>Incluir descripciones y notas</span></label>
+      </div>
+      <p id="data-transfer-format-note" class="field-note">El respaldo JSON conserva las expresiones para que proyectos y operaciones puedan restaurarse. Puedes omitir fechas y descripciones.</p>
+      <div class="data-transfer-preview" id="data-transfer-export-preview" aria-live="polite">Selecciona el formato y alcance para ver un resumen.</div>
+      <div class="template-modal-actions"><button class="button button-secondary" type="button" data-close-dialog="data-transfer-modal">Cancelar</button><button class="button button-primary" id="data-transfer-export-confirm" type="button">Preparar descarga</button></div>
+    </section>
+    <section id="data-transfer-import-panel" class="data-transfer-panel" hidden>
+      <label class="field-label" for="data-transfer-file">Archivo JSON o CSV<input id="data-transfer-file" type="file" accept=".json,.csv,application/json,text/csv" class="data-transfer-file"></label>
+      <div class="data-transfer-preview" id="data-transfer-import-preview" aria-live="polite">Selecciona un respaldo JSON o un CSV exportado desde Calculadora.</div>
+      <p class="field-note">La importación combina los datos con los que ya existen. Los identificadores duplicados se omiten: no se sobrescriben proyectos ni operaciones actuales. Los CSV se importan como operaciones del historial; para recuperar proyectos completos utiliza JSON.</p>
+      <div class="template-modal-actions"><button class="button button-secondary" type="button" data-close-dialog="data-transfer-modal">Cancelar</button><button class="button button-primary" id="data-transfer-import-confirm" type="button" disabled>Importar y combinar</button></div>
+    </section>
+  </dialog>
+
+  <dialog class="modal modal-small share-calculation-modal" id="share-calculation-modal" aria-labelledby="share-calculation-title">
+    <div class="modal-heading"><span class="modal-symbol">↗</span><span class="section-kicker">COMPARTIR UNA OPERACIÓN</span><h2 id="share-calculation-title">Revisa antes de compartir</h2><p>El enlace incluye únicamente esta expresión y los datos que marques. El enlace no está cifrado: cualquiera que lo reciba podrá ver los datos incluidos. No da acceso a tu historial, favoritos, proyectos ni cuenta.</p></div>
+    <div class="share-calculation-preview"><span class="section-kicker">EXPRESIÓN</span><code id="share-preview-expression"></code><span class="section-kicker">RESULTADO</span><strong id="share-preview-result"></strong><p id="share-preview-description"></p></div>
+    <div class="data-transfer-options"><strong>Información del enlace</strong>
+      <label><input type="checkbox" id="share-include-result" checked><span>Incluir resultado</span></label>
+      <label><input type="checkbox" id="share-include-date"><span>Incluir fecha</span></label>
+      <label><input type="checkbox" id="share-include-description"><span>Incluir descripción</span></label>
+    </div>
+    <p class="field-note">El enlace utiliza el fragmento de la URL (después de #), que no se envía al servidor al solicitar la página. Cualquier persona que reciba el enlace podrá ver la información seleccionada.</p>
+    <div class="template-modal-actions"><button class="button button-secondary" type="button" data-close-dialog="share-calculation-modal">Cancelar</button><button class="button button-primary" id="share-calculation-confirm" type="button">Crear y compartir enlace</button></div>
+  </dialog>
+
+  <dialog class="modal modal-small shared-calculation-modal" id="shared-calculation-modal" aria-labelledby="shared-calculation-title">
+    <div class="modal-heading"><span class="modal-symbol">↗</span><span class="section-kicker">OPERACIÓN COMPARTIDA</span><h2 id="shared-calculation-title">Revisa esta expresión</h2><p>Este enlace contiene una sola operación. La expresión se vuelve a evaluar con el motor matemático de la aplicación antes de cargarla.</p></div>
+    <div class="share-calculation-preview"><span class="section-kicker">EXPRESIÓN</span><code id="shared-preview-expression"></code><span class="section-kicker">RESULTADO RECALCULADO</span><strong id="shared-preview-result"></strong><p id="shared-preview-description"></p><p class="shared-calculation-warning" id="shared-preview-warning" hidden></p></div>
+    <div class="template-modal-actions"><button class="button button-secondary" type="button" id="shared-calculation-dismiss">Cerrar</button><button class="button button-primary" type="button" id="shared-calculation-open">Abrir en calculadora</button></div>
+  </dialog>
+
 </body>
 </html>

@@ -307,7 +307,7 @@ class Parser {
         left = { type: 'call', name: token.value, args };
       } else throw new CalculatorError(`Función o constante desconocida: ${token.value}`, 'UNKNOWN_FUNCTION');
     } else if (token.type === 'left') {
-      left = this.expression(0);
+      left = { type: 'group', argument: this.expression(0) };
       if (this.peek()?.type !== 'right') throw new CalculatorError('Falta un paréntesis de cierre.', 'SYNTAX');
       this.take();
     } else if (token.type === 'operator' && (token.value === '+' || token.value === '-')) {
@@ -397,7 +397,8 @@ function evaluateFunction(name, rawArgs, angleMode) {
 
 function evaluateNode(node, angleMode) {
   switch (node.type) {
-    case 'number': return { value: node.value, percent: false };
+    case 'number': return { value: node.value, percent: node.percent === true };
+    case 'group': return evaluateNode(node.argument, angleMode);
     case 'unary': {
       const result = evaluateNode(node.argument, angleMode);
       return { value: node.operator === '-' ? result.value.neg() : result.value, percent: result.percent };
@@ -432,6 +433,143 @@ function evaluateNode(node, angleMode) {
   }
 }
 
+
+function cloneAst(node) {
+  if (!node || typeof node !== 'object') return node;
+  if (node.type === 'number') return { ...node, value: node.value };
+  if (node.type === 'unary' || node.type === 'group' || node.type === 'percent' || node.type === 'factorial') return { ...node, argument: cloneAst(node.argument) };
+  if (node.type === 'call') return { ...node, args: node.args.map(cloneAst) };
+  if (node.type === 'binary') return { ...node, left: cloneAst(node.left), right: cloneAst(node.right) };
+  return { ...node };
+}
+
+function rationalStepText(value, precision = 14) {
+  const exponent = value.decimalExponent();
+  if (value.n !== 0n && (exponent >= 16 || exponent < -6)) return value.toScientific(Math.min(24, precision + 1));
+  return value.toDecimal(precision, true);
+}
+
+function renderAst(node, parentBindingPower = 0, side = '', precision = 12) {
+  if (node.type === 'number') return rationalStepText(node.value, precision);
+  if (node.type === 'group') {
+    const rendered = renderAst(node.argument, 0, '', precision);
+    return node.argument.type === 'number' ? rendered : `(${rendered})`;
+  }
+  if (node.type === 'unary') {
+    const argument = renderAst(node.argument, 25, 'right', precision);
+    const text = `${node.operator}${node.argument.type === 'binary' ? `(${renderAst(node.argument, 0, '', precision)})` : argument}`;
+    return 25 < parentBindingPower ? `(${text})` : text;
+  }
+  if (node.type === 'percent') return `${renderAst(node.argument, 40, '', precision)}%`;
+  if (node.type === 'factorial') return `${renderAst(node.argument, 40, '', precision)}!`;
+  if (node.type === 'call') return `${node.name}(${node.args.map((arg) => renderAst(arg, 0, '', precision)).join(', ')})`;
+  if (node.type === 'binary') {
+    const precedence = node.operator === '+' || node.operator === '-' ? 10 : ['*', '/', 'mod'].includes(node.operator) ? 20 : 30;
+    const leftText = renderAst(node.left, precedence, 'left', precision);
+    const rightText = renderAst(node.right, precedence + (node.operator === '^' ? 0 : 1), 'right', precision);
+    let text = `${leftText} ${node.operator === '*' ? '×' : node.operator === '/' ? '÷' : node.operator === 'mod' ? 'mod' : node.operator} ${rightText}`;
+    if (precedence < parentBindingPower || (side === 'right' && precedence === parentBindingPower && node.operator !== '^')) text = `(${text})`;
+    return text;
+  }
+  return '';
+}
+
+function reductionExplanation(node, insideGroup, angleMode) {
+  if (node.type === 'binary') {
+    const labels = { '+': 'Suma', '-': 'Resta', '*': 'Multiplicación', '/': 'División', '^': 'Potencia', mod: 'Módulo' };
+    const descriptions = {
+      '+': 'Suma los dos valores de esta operación.',
+      '-': 'Resta el segundo valor al primero.',
+      '*': 'Multiplica los dos valores.',
+      '/': 'Divide el primer valor entre el segundo.',
+      '^': 'Calcula la potencia indicada.',
+      mod: 'Calcula el residuo de la división.'
+    };
+    return {
+      title: insideGroup ? 'Resolver el paréntesis' : (labels[node.operator] || 'Resolver operación'),
+      description: insideGroup ? 'Se resuelve primero la operación que está dentro del paréntesis.' : descriptions[node.operator] || 'Aplica la operación indicada.'
+    };
+  }
+  if (node.type === 'call') {
+    const names = { sin: 'Seno', cos: 'Coseno', tan: 'Tangente', asin: 'Arcoseno', acos: 'Arcocoseno', atan: 'Arcotangente', sqrt: 'Raíz cuadrada', cbrt: 'Raíz cúbica', root: 'Raíz', log: 'Logaritmo decimal', ln: 'Logaritmo natural', abs: 'Valor absoluto', inv: 'Inverso', exp: 'Exponencial', fact: 'Factorial', factorial: 'Factorial', mod: 'Módulo' };
+    const angleSensitive = ['sin', 'cos', 'tan', 'asin', 'acos', 'atan'].includes(node.name);
+    const detail = angleSensitive ? `La función trigonométrica utiliza ${angleMode === 'DEG' ? 'grados' : 'radianes'} según la configuración seleccionada.` : 'Evalúa la función aplicada a su argumento y conserva la precisión disponible.';
+    return { title: names[node.name] || 'Evaluar función', description: detail };
+  }
+  if (node.type === 'factorial') return { title: 'Calcular factorial', description: 'Multiplica todos los enteros positivos desde 1 hasta el número indicado.' };
+  if (node.type === 'percent') return { title: 'Convertir porcentaje', description: 'Un porcentaje se expresa como una cantidad dividida entre 100.' };
+  if (node.type === 'unary') return { title: node.operator === '-' ? 'Aplicar signo negativo' : 'Conservar el signo', description: node.operator === '-' ? 'Cambia el signo del valor.' : 'El signo positivo no modifica el valor.' };
+  return { title: 'Resolver operación', description: 'Evalúa esta parte de la expresión.' };
+}
+
+function collectArithmeticSteps(ast, angleMode, precision = 12, maxSteps = 64) {
+  const holder = { node: cloneAst(ast) };
+  const steps = [];
+  function reduce(container, key, insideGroup = false) {
+    const node = container[key];
+    if (node.type === 'number') return;
+    if (node.type === 'group') {
+      reduce(node, 'argument', true);
+      return;
+    }
+    if (node.type === 'binary') {
+      reduce(node, 'left', insideGroup);
+      const percentNode = (() => {
+        let current = node.right;
+        while (current?.type === 'group') current = current.argument;
+        return current?.type === 'percent' ? current : null;
+      })();
+      if (percentNode && (node.operator === '+' || node.operator === '-')) {
+        const before = renderAst(holder.node, 0, '', precision);
+        const base = evaluateNode(node.left, angleMode).value;
+        const percent = evaluateNode(percentNode.argument, angleMode).value;
+        const effective = base.mul(percent).div(new Rational(100n));
+        const percentageBefore = `${rationalStepText(percent, precision)}% de ${rationalStepText(base, precision)}`;
+        let current = node.right;
+        while (current?.type === 'group') current = current.argument;
+        current.type = 'number';
+        current.value = effective;
+        delete current.argument;
+        const after = renderAst(holder.node, 0, '', precision);
+        if (before !== after && steps.length < maxSteps) {
+          steps.push({
+            number: steps.length + 1,
+            title: 'Calcular el porcentaje sobre la cantidad base',
+            description: `${percentageBefore}: multiplica la cantidad base por el porcentaje y divide entre 100.`,
+            before,
+            after,
+            value: rationalStepText(effective, precision)
+          });
+        }
+      } else {
+        reduce(node, 'right', insideGroup);
+      }
+    } else if (node.type === 'call') {
+      node.args.forEach((_, index) => reduce(node.args, index, insideGroup));
+    } else if (['unary', 'percent', 'factorial'].includes(node.type)) {
+      reduce(node, 'argument', insideGroup);
+    }
+    const before = renderAst(holder.node, 0, '', precision);
+    const evaluated = evaluateNode(node, angleMode);
+    const next = { type: 'number', value: evaluated.value, percent: evaluated.percent };
+    container[key] = next;
+    const after = renderAst(holder.node, 0, '', precision);
+    if (before !== after && steps.length < maxSteps) {
+      const explanation = reductionExplanation(node, insideGroup, angleMode);
+      steps.push({
+        number: steps.length + 1,
+        title: explanation.title,
+        description: explanation.description,
+        before,
+        after,
+        value: rationalStepText(evaluated.value, precision)
+      });
+    }
+  }
+  reduce(holder, 'node');
+  return { steps, finalExpression: renderAst(holder.node, 0, '', precision) };
+}
+
 export class CalculatorEngine {
   evaluate(expression, { angleMode = 'DEG', precision = 12 } = {}) {
     const ast = new Parser(tokenize(expression), angleMode).parse();
@@ -447,6 +585,19 @@ export class CalculatorEngine {
       canonical,
       exact: result,
       isApproximate: !result.isTerminatingDecimal() || /\b(?:sin|cos|tan|asin|acos|atan|log|ln|exp|root|sqrt|cbrt)\s*\(/i.test(expression) || /\b(?:pi|e)\b/i.test(expression)
+    };
+  }
+
+  explain(expression, { angleMode = 'DEG', precision = 12, maxSteps = 64 } = {}) {
+    const ast = new Parser(tokenize(expression), angleMode).parse();
+    const result = this.evaluate(expression, { angleMode, precision });
+    const trace = collectArithmeticSteps(ast, angleMode, precision, Math.max(1, Math.min(64, maxSteps)));
+    return {
+      ...result,
+      originalExpression: String(expression),
+      steps: trace.steps,
+      finalExpression: trace.finalExpression,
+      hasIntermediateSteps: trace.steps.length > 0
     };
   }
 }

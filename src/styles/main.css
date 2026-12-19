@@ -3,4 +3,20 @@
 @import url('./layout.css');
 @import url('./calculator.css');
 @import url('./records.css');
-@import url('./responsive.css');
+@import url('./conversions.css');
+@import url('./finances.css');
+@import url('./templates.css');
+@import url('./solver.css');
+@import url('./graph.css');
+@import url('./statistics.css');
+@import url('./projects.css');
+@import url('./transfer.css');
+@import url('./sync.css');
+@import url('./privacy.css');
+@import './auth.css';
+@import './responsive.css';
+@import './navigation.css';
+
+@import './footer.css';
+
+@import './body.css';

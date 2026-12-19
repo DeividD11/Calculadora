@@ -52,14 +52,60 @@ function detectImage(mimeType: unknown, bytes: Uint8Array): { mimeType: string; 
   throw new HttpError(400, 'UNSUPPORTED_AVATAR', 'Utiliza una imagen JPEG, PNG o WebP válida.');
 }
 
+function cleanText(value: unknown, field: string, maximum: number): string {
+  if (value === undefined || value === null) return '';
+  if (typeof value !== 'string') throw new HttpError(400, 'INVALID_PROFILE_FIELD', `El campo ${field} no es válido.`);
+  const normalized = value.trim();
+  if (normalized.length > maximum) throw new HttpError(400, 'PROFILE_FIELD_TOO_LONG', `El campo ${field} no puede superar ${maximum} caracteres.`);
+  return normalized;
+}
+
+function normalizeUrl(value: unknown, field: string): string {
+  const input = cleanText(value, field, 2048);
+  if (!input) return '';
+  let parsed: URL;
+  try { parsed = new URL(input); } catch { throw new HttpError(400, 'INVALID_PROFILE_URL', `Introduce una dirección web válida en ${field}.`); }
+  if (!['http:', 'https:'].includes(parsed.protocol) || !parsed.hostname || parsed.username || parsed.password) {
+    throw new HttpError(400, 'INVALID_PROFILE_URL', `La dirección de ${field} debe comenzar con https:// o http:// y no incluir credenciales.`);
+  }
+  return parsed.toString();
+}
+
+function normalizeTimezone(value: unknown): string {
+  const timezone = cleanText(value || 'America/Bogota', 'zona horaria', 64);
+  try { new Intl.DateTimeFormat('es', { timeZone: timezone }).format(new Date()); }
+  catch { throw new HttpError(400, 'INVALID_TIMEZONE', 'Selecciona una zona horaria válida.'); }
+  return timezone;
+}
+
 async function readProfile(userId: string) {
   const db = database();
   const { data, error } = await db.from('app_users')
-    .select('id,email,display_name,username,avatar_path')
+    .select('id,email,display_name,username,avatar_path,email_verified_at,created_at')
     .eq('id', userId)
     .eq('status', 'active')
     .maybeSingle();
   if (error || !data) throw new HttpError(404, 'PROFILE_NOT_FOUND', 'No se encontró el perfil de esta cuenta.');
+
+  const displayParts = String(data.display_name || '').trim().split(/\s+/).filter(Boolean);
+  const { error: profileCreateError } = await db.from('user_profiles').upsert({
+    user_id: userId,
+    first_name: displayParts.shift() || '',
+    last_name: displayParts.join(' '),
+  }, { onConflict: 'user_id', ignoreDuplicates: true });
+  if (profileCreateError) throw new Error(`Profile defaults could not be created: ${profileCreateError.message}`);
+  const { error: notificationCreateError } = await db.from('user_notification_preferences')
+    .upsert({ user_id: userId }, { onConflict: 'user_id', ignoreDuplicates: true });
+  if (notificationCreateError) throw new Error(`Notification defaults could not be created: ${notificationCreateError.message}`);
+
+  const [profileResult, notificationResult] = await Promise.all([
+    db.from('user_profiles').select('first_name,last_name,bio,job_title,company,website_url,social_url,phone_country_code,phone_number,phone_verified_at,country,city,address,timezone,preferred_language')
+      .eq('user_id', userId).maybeSingle(),
+    db.from('user_notification_preferences').select('email_security,email_account_activity,email_product_updates,push_security,push_account_activity,push_product_updates,sms_security,sms_account_activity,sms_product_updates')
+      .eq('user_id', userId).maybeSingle(),
+  ]);
+  if (profileResult.error || !profileResult.data) throw new Error(`Profile details could not be read: ${profileResult.error?.message || 'missing row'}`);
+  if (notificationResult.error || !notificationResult.data) throw new Error(`Notification preferences could not be read: ${notificationResult.error?.message || 'missing row'}`);
 
   let avatarUrl: string | null = null;
   if (data.avatar_path) {
@@ -68,13 +114,70 @@ async function readProfile(userId: string) {
     if (signedError) throw new Error(`Avatar URL creation failed: ${signedError.message}`);
     avatarUrl = signed.signedUrl;
   }
-
+  const profile = profileResult.data;
+  const notifications = notificationResult.data;
   return {
     id: data.id,
     email: data.email,
+    emailVerifiedAt: data.email_verified_at,
     displayName: data.display_name || '',
     username: data.username || '',
     avatarUrl,
+    firstName: profile.first_name || '',
+    lastName: profile.last_name || '',
+    bio: profile.bio || '',
+    jobTitle: profile.job_title || '',
+    company: profile.company || '',
+    websiteUrl: profile.website_url || '',
+    socialUrl: profile.social_url || '',
+    phoneCountryCode: profile.phone_country_code || '+57',
+    phoneNumber: profile.phone_number || '',
+    phoneVerifiedAt: profile.phone_verified_at,
+    country: profile.country || '',
+    city: profile.city || '',
+    address: profile.address || '',
+    timezone: profile.timezone || 'America/Bogota',
+    preferredLanguage: profile.preferred_language || 'es',
+    notifications,
+    createdAt: data.created_at,
+  };
+}
+
+function normalizeProfile(body: Record<string, unknown>) {
+  const firstName = cleanText(body.firstName, 'nombre', 60);
+  const lastName = cleanText(body.lastName, 'apellido', 60);
+  const displayName = `${firstName} ${lastName}`.trim();
+  if (displayName.length > 80) throw new HttpError(400, 'DISPLAY_NAME_TOO_LONG', 'El nombre y el apellido juntos no pueden superar 80 caracteres.');
+  const bio = cleanText(body.bio, 'biografía', 240);
+  const jobTitle = cleanText(body.jobTitle, 'cargo', 100);
+  const company = cleanText(body.company, 'empresa', 100);
+  const phoneCountryCode = cleanText(body.phoneCountryCode || '+57', 'código de país', 5);
+  if (!/^\+[1-9][0-9]{0,3}$/.test(phoneCountryCode)) throw new HttpError(400, 'INVALID_PHONE_COUNTRY_CODE', 'Selecciona un código de país válido.');
+  const phoneNumber = cleanText(body.phoneNumber, 'teléfono', 24);
+  if (phoneNumber && !/^[0-9\s().-]{6,24}$/.test(phoneNumber)) throw new HttpError(400, 'INVALID_PHONE', 'El teléfono contiene caracteres no válidos.');
+  const preferredLanguage = cleanText(body.preferredLanguage || 'es', 'idioma', 5);
+  if (!['es', 'en', 'pt', 'fr'].includes(preferredLanguage)) throw new HttpError(400, 'INVALID_LANGUAGE', 'Selecciona un idioma disponible.');
+  const username = normalizeUsername(body.username);
+  return {
+    displayName,
+    username,
+    profile: {
+      first_name: firstName,
+      last_name: lastName,
+      bio,
+      job_title: jobTitle,
+      company,
+      website_url: normalizeUrl(body.websiteUrl, 'sitio web'),
+      social_url: normalizeUrl(body.socialUrl, 'enlace social'),
+      phone_country_code: phoneCountryCode,
+      phone_number: phoneNumber,
+      country: cleanText(body.country, 'país', 80),
+      city: cleanText(body.city, 'ciudad', 100),
+      address: cleanText(body.address, 'dirección', 240),
+      timezone: normalizeTimezone(body.timezone),
+      preferred_language: preferredLanguage,
+      updated_at: new Date().toISOString(),
+    },
   };
 }
 
@@ -100,16 +203,51 @@ Deno.serve(async (req: Request) => {
     }
 
     if (body.action === 'update') {
-      const displayName = normalizeDisplayName(body.displayName);
-      const username = normalizeUsername(body.username);
+      const normalized = normalizeProfile(body);
+      const { data: previousPhone, error: phoneLookupError } = await db.from('user_profiles')
+        .select('phone_country_code,phone_number,phone_verified_at').eq('user_id', identity.userId).maybeSingle();
+      if (phoneLookupError) throw new Error(`Profile phone status lookup failed: ${phoneLookupError.message}`);
+      const samePhone = previousPhone
+        && previousPhone.phone_country_code === normalized.profile.phone_country_code
+        && previousPhone.phone_number === normalized.profile.phone_number;
+      const { error: detailError } = await db.from('user_profiles').upsert({
+        user_id: identity.userId,
+        ...normalized.profile,
+        phone_verified_at: samePhone ? previousPhone.phone_verified_at : null,
+      }, { onConflict: 'user_id' });
+      if (detailError) throw new Error(`Profile details update failed: ${detailError.message}`);
       const { error } = await db.from('app_users').update({
-        display_name: displayName,
-        username,
+        display_name: normalized.displayName,
+        username: normalized.username,
         updated_at: new Date().toISOString(),
       }).eq('id', identity.userId);
       if (error?.code === '23505') throw new HttpError(409, 'USERNAME_TAKEN', 'Ese nombre de usuario ya está en uso. Elige otro.');
       if (error) throw new Error(`Profile update failed: ${error.message}`);
       return json(req, { ok: true, user: await readProfile(identity.userId) });
+    }
+
+    if (body.action === 'notifications-update') {
+      const raw = body.preferences && typeof body.preferences === 'object' ? body.preferences as Record<string, unknown> : {};
+      const next = {
+        user_id: identity.userId,
+        email_security: true,
+        email_account_activity: raw.email_account_activity === true,
+        email_product_updates: raw.email_product_updates === true,
+        push_security: raw.push_security === true,
+        push_account_activity: raw.push_account_activity === true,
+        push_product_updates: raw.push_product_updates === true,
+        sms_security: raw.sms_security === true,
+        sms_account_activity: raw.sms_account_activity === true,
+        sms_product_updates: raw.sms_product_updates === true,
+        updated_at: new Date().toISOString(),
+      };
+      const { error } = await db.from('user_notification_preferences').upsert(next, { onConflict: 'user_id' });
+      if (error) throw new Error(`Notification preferences update failed: ${error.message}`);
+      return json(req, { ok: true, preferences: next });
+    }
+
+    if (body.action === 'phone-verification-request') {
+      throw new HttpError(503, 'PHONE_VERIFICATION_UNAVAILABLE', 'La verificación por SMS no está configurada en este proyecto. El teléfono permanece sin verificar.');
     }
 
     if (body.action === 'avatar-upload') {

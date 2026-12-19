@@ -104,3 +104,24 @@ export async function sendEmailChangeVerificationEmail(email: string, token: str
   }
   return response.ok;
 }
+
+
+/** Sends a short-lived sign-in code without exposing whether an account exists. */
+export async function sendLoginCodeEmail(email: string, code: string): Promise<boolean> {
+  const apiKey = Deno.env.get('RESEND_API_KEY');
+  const from = Deno.env.get('MAIL_FROM');
+  if (!apiKey || !from) return false;
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + apiKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from,
+      to: [email],
+      subject: 'Tu código de acceso a Calculadora',
+      html: '<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#20283a"><h2>Código de acceso</h2><p>Usa este código para entrar a tu cuenta de Calculadora:</p><p style="font-size:32px;font-weight:700;letter-spacing:8px;padding:16px 20px;background:#f3f5f8;border-radius:12px;text-align:center">' + code + '</p><p>Caduca en 10 minutos y solo puede utilizarse una vez. Nunca compartas este código.</p><p>Si no solicitaste el acceso, ignora este mensaje.</p></div>',
+      text: 'Tu código de acceso a Calculadora es ' + code + '. Caduca en 10 minutos y solo puede utilizarse una vez. Nunca lo compartas.',
+    }),
+  });
+  if (!response.ok) console.error('Resend rejected a sign-in code email:', response.status);
+  return response.ok;
+}

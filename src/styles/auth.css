@@ -1,0 +1,62 @@
+/* Registro, accesibilidad y estados de autenticación. */
+.auth-field,.auth-register-only{display:grid;gap:0;min-width:0}
+.auth-field .field-label,.auth-register-only .field-label{margin-bottom:7px}
+.auth-form .auth-field>input,.auth-form .auth-register-only>input{height:42px;margin:0;width:100%;border:1px solid var(--line-strong);border-radius:10px;padding:0 12px;background:var(--surface);color:var(--text);font:inherit;font-size:11px;transition:border-color .16s ease,box-shadow .16s ease,background .16s ease}
+.auth-form input:focus-visible,.privacy-delete-form input:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.auth-form input[aria-invalid="true"]{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 3%,var(--surface))}
+.auth-password-control{position:relative;display:flex;align-items:center;min-width:0}
+.auth-form .auth-password-control input{height:42px;width:100%;margin:0;padding:0 47px 0 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;font-size:11px}
+.auth-password-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:var(--text-muted);cursor:pointer}
+.auth-password-toggle:hover{background:var(--surface-raised);color:var(--accent)}
+.auth-password-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.auth-password-toggle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.field-error{margin:4px 0 1px;color:var(--danger);font-size:9px;line-height:1.5}
+.auth-password-requirements{display:grid;gap:5px;margin-top:8px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface-raised)}
+.auth-requirements-title{color:var(--text-secondary);font-size:9px;font-weight:750}
+.auth-password-requirements ul{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin:0;padding:0;list-style:none}
+.auth-password-requirements li{display:flex;align-items:center;gap:6px;color:var(--text-muted);font-size:8px;line-height:1.4}
+.auth-password-requirements li>span{display:grid;place-items:center;flex:0 0 13px;width:13px;height:13px;border:1px solid var(--line-strong);border-radius:50%;font-size:8px}
+.auth-password-requirements li.is-valid{color:var(--success)}
+.auth-password-requirements li.is-valid>span{border-color:var(--success);background:var(--success-soft);font-weight:800}
+.auth-consent-wrap{display:grid;gap:3px;margin:2px 0}
+.auth-consent{display:flex;align-items:flex-start;gap:9px;color:var(--text-secondary);font-size:9px;line-height:1.6;cursor:pointer}
+.auth-consent input{flex:0 0 16px;width:16px;height:16px;margin:1px 0 0;accent-color:var(--accent)}
+.auth-consent a{color:var(--accent);font-weight:750;text-decoration:underline;text-underline-offset:2px}
+.auth-consent a:hover{color:var(--text)}
+.auth-honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important}
+.auth-submit{display:flex;align-items:center;justify-content:center;gap:9px;min-height:43px}
+.auth-submit:disabled{opacity:.72;cursor:wait}
+.auth-submit-spinner{width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:auth-spin .7s linear infinite}
+.auth-submit-spinner[hidden]{display:none}
+@keyframes auth-spin{to{transform:rotate(360deg)}}
+@media(max-width:440px){.auth-password-requirements ul{grid-template-columns:1fr}.auth-password-requirements{padding:9px}}
+
+/* Inicio de sesión: recordar dispositivo y acceso passwordless por código. */
+.auth-login-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:1px 0 0}
+.auth-remember{display:inline-flex;align-items:center;gap:8px;min-width:0;color:var(--text-secondary);font-size:10px;line-height:1.45;cursor:pointer}
+.auth-remember input{flex:0 0 16px;width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.auth-login-controls .reset-link{margin:0;padding:4px 0;font-size:10px}
+.auth-passwordless-actions{display:flex;justify-content:flex-start;margin-top:-3px}
+.auth-passwordless-actions .text-action,.auth-register-link .text-action{padding:3px 0;font-size:10px}
+.auth-passwordless-panel{display:grid;gap:8px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--surface-raised)}
+.auth-passwordless-heading{display:grid;gap:3px}
+.auth-passwordless-heading strong{color:var(--text);font-size:11px;font-weight:750}
+.auth-passwordless-heading p{margin:0;color:var(--text-secondary);font-size:9px;line-height:1.55}
+.auth-form #auth-passwordless-code{width:100%;height:46px;margin:0;border:1px solid var(--line-strong);border-radius:10px;padding:0 12px;background:var(--surface);color:var(--text);font:inherit;font-size:20px;font-weight:750;letter-spacing:.34em;text-align:center;font-variant-numeric:tabular-nums}
+#auth-passwordless-code:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+.auth-passwordless-status{min-height:0;margin:0;color:var(--text-secondary);font-size:9px;line-height:1.5}
+.auth-passwordless-status:empty{display:none}
+.auth-passwordless-status.is-success{color:var(--success)}
+.auth-passwordless-status.is-error{color:var(--danger)}
+.auth-passwordless-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.auth-passwordless-buttons .button{min-height:38px;padding:8px 10px;font-size:10px}
+.auth-passwordless-buttons .button:disabled{opacity:.7;cursor:wait}
+.auth-passwordless-panel>[type=button]{justify-self:start}
+.auth-general-error{margin:0;padding:9px 11px;border:1px solid color-mix(in srgb,var(--danger) 30%,var(--line));border-radius:9px;background:color-mix(in srgb,var(--danger) 7%,var(--surface));color:var(--danger);font-size:10px;line-height:1.5}
+.auth-register-link{display:flex;align-items:center;justify-content:center;gap:5px;color:var(--text-secondary);font-size:10px}
+.auth-register-link .text-action{font-weight:750}
+@media(max-width:440px){
+  .auth-login-controls{align-items:flex-start}
+  .auth-remember{max-width:65%}
+  .auth-passwordless-buttons{grid-template-columns:1fr}
+}

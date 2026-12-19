@@ -52,8 +52,19 @@ export function expressionRawPositionToDisplay(value, rawPosition) {
 export function formatTimestamp(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return 'Fecha desconocida';
-  return new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+  let locale = 'es-CO';
+  let timeZone;
+  try {
+    const language = localStorage.getItem('calculadora-locale') || 'es';
+    const locales = { es: 'es-CO', en: 'en-US', pt: 'pt-BR', fr: 'fr-FR' };
+    locale = locales[language] || 'es-CO';
+    timeZone = localStorage.getItem('calculadora-timezone') || undefined;
+  } catch { /* use the browser's default locale and timezone */ }
+  const options = { dateStyle: 'medium', timeStyle: 'short', ...(timeZone ? { timeZone } : {}) };
+  try { return new Intl.DateTimeFormat(locale, options).format(date); }
+  catch { return new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium', timeStyle: 'short' }).format(date); }
 }
+
 export function createId() {
   if (globalThis.crypto?.randomUUID) return crypto.randomUUID();
   const bytes = new Uint8Array(16);

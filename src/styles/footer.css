@@ -1,0 +1,17 @@
+/* Footer compacto: esta aplicación es un espacio de trabajo privado, no una landing comercial. */
+.app-footer{flex:0 0 auto;padding:11px clamp(18px,3vw,42px);border-top:1px solid var(--line);background:var(--surface-raised);color:var(--text-secondary)}
+.app-footer-inner{display:grid;grid-template-columns:auto minmax(120px,1fr) auto auto;align-items:center;gap:clamp(10px,1.5vw,22px);width:100%;max-width:1460px;margin:0 auto;min-width:0}
+.app-footer-brand{display:inline-flex;align-items:center;gap:8px;min-width:0;color:var(--text);text-decoration:none}
+.app-footer-brand:hover{color:var(--accent)}
+.app-footer-brand-mark{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;border-radius:8px;background:var(--accent);color:var(--accent-contrast);font-size:17px;line-height:1}
+.app-footer-brand-copy{display:grid;gap:2px;min-width:0}
+.app-footer-brand-copy strong{font-size:10px;font-weight:800;line-height:1.1}
+.app-footer-brand-copy small{color:var(--text-secondary);font-size:8px;font-weight:650;line-height:1.1}
+.app-footer-note{margin:0;min-width:0;color:var(--text-secondary);font-size:9px;line-height:1.45}
+.app-footer-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(9px,1.4vw,19px);min-width:0}
+.app-footer-nav a{display:inline-flex;align-items:center;min-height:32px;padding:3px 0;color:var(--text-secondary);font-size:9px;font-weight:650;text-decoration:none;white-space:nowrap}
+.app-footer-nav a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.app-footer-copyright{color:var(--text-secondary);font-size:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:1180px){.app-footer-inner{grid-template-columns:auto minmax(0,1fr) auto}.app-footer-note{display:none}}
+@media(max-width:700px){.app-footer{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}.app-footer-inner{grid-template-columns:auto 1fr;gap:7px 12px}.app-footer-brand{grid-column:1;grid-row:1}.app-footer-copyright{grid-column:2;grid-row:1;justify-self:end;text-align:right}.app-footer-nav{grid-column:1/-1;grid-row:2;justify-content:flex-start;gap:clamp(13px,4vw,22px);flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--line)}.app-footer-nav a{min-height:34px;font-size:9px}}
+@media(max-width:360px){.app-footer-nav{gap:10px}.app-footer-nav a{font-size:8px}}

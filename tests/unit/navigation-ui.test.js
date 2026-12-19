@@ -10,15 +10,16 @@ test('mode switch is visible only on calculator view', async () => {
   assert.match(html, /id="mode-switch"/);
   assert.match(view, /#mode-switch'\)\.hidden = !calculatorActive/);
   assert.match(view, /topbar-without-mode/);
-  assert.match((await read('../../src/styles/responsive.css')), /topbar\.topbar-without-mode\{min-height:66px/);
+  const navigation = await read('../../src/styles/navigation.css');
+  assert.match(navigation, /\.topbar\.topbar-without-mode\{height:auto;min-height:100px/);
 });
 
 test('mobile brand is a keyboard-accessible button that navigates to calculator and returns to the top', async () => {
   const html = await read('../../index.html');
   const controller = await read('../../src/controllers/CalculatorController.js');
   const css = await read('../../src/styles/layout.css');
-  assert.match(html, /<button class="mobile-brand" id="mobile-brand" type="button"/);
-  assert.match(controller, /#mobile-brand'\)\.addEventListener\('click',[\s\S]*?this\.navigate\('calculator'\)[\s\S]*?window\.scrollTo\(\{\s*top:\s*0/);
+  assert.match(html, /<a class="mobile-brand" id="mobile-brand" href="\.\/index\.html\?view=calculator" data-view="calculator"/);
+  assert.match(controller, /if \(control\.id === 'mobile-brand'\) \{[\s\S]*?window\.scrollTo\(\{\s*top:\s*0/);
   assert.match(css, /\.brand-mark svg\{[^}]*display:block;[^}]*stroke-linejoin:round/);
   assert.match(html, /<svg viewBox="0 0 24 24"[^>]*aria-hidden="true"[^>]*><path d="M18 5H6l8 7-8 7h12"\/>/);
 });
@@ -68,7 +69,26 @@ test('email change links open an explicit confirmation dialog instead of consumi
 
 test('service worker cache version is bumped so installed clients refresh the changed UI', async () => {
   const worker = await read('../../sw.js');
+<<<<<<< HEAD
   assert.match(worker, /calculadora-static-v6/);
+=======
+  assert.match(worker, /calculadora-static-v35/);
+  assert.match(worker, /MathTemplateModel\.js/);
+  assert.match(worker, /MathTemplateService\.js/);
+  assert.match(worker, /MathTemplateView\.js/);
+  assert.match(worker, /SolverModel\.js/);
+  assert.match(worker, /MathSolverService\.js/);
+  assert.match(worker, /SolverView\.js/);
+  assert.match(worker, /templates\.css/);
+  assert.match(worker, /solver\.css/);
+  assert.match(worker, /FinanceModel\.js/);
+  assert.match(worker, /FinanceService\.js/);
+  assert.match(worker, /FinanceView\.js/);
+  assert.match(worker, /finances\.css/);
+  assert.match(worker, /ConversionModel\.js/);
+  assert.match(worker, /UnitConversionService\.js/);
+  assert.match(worker, /conversions\.css/);
+>>>>>>> 73f1389 (release: publicar Calculadora v1.24.1)
 });
 
 test('HTML ids remain unique across Preferences and email confirmation dialog', async () => {
@@ -78,6 +98,7 @@ test('HTML ids remain unique across Preferences and email confirmation dialog', 
 });
 
 
+<<<<<<< HEAD
 test('mobile calculator hides the keyboard hint and keeps the expression field off the virtual keyboard', async () => {
   const html = await read('../../index.html');
   const controller = await read('../../src/controllers/CalculatorController.js');
@@ -94,6 +115,24 @@ test('mobile calculator hides the keyboard hint and keeps the expression field o
 });
 
 
+=======
+test('expression input remains editable on mobile and desktop and preserves selection for keypad edits', async () => {
+  const html = await read('../../index.html');
+  const controller = await read('../../src/controllers/CalculatorController.js');
+  const responsive = await read('../../src/styles/responsive.css');
+  assert.match(html, /id="expression-input"[^>]*inputmode="text"/);
+  assert.doesNotMatch(html.match(/<input[^>]*id="expression-input"[^>]*>/)?.[0] || '', /\sreadonly(?:\s|>)/);
+  assert.match(responsive, /@media\(max-width:700px\)[^]*?\.keyboard-hint\{display:none!important\}/);
+  assert.match(responsive, /@media\(pointer:coarse\)\{\.keyboard-hint\{display:none!important\}/);
+  assert.match(controller, /input\.readOnly = false/);
+  assert.match(controller, /rememberExpressionSelection\(\)/);
+  assert.match(controller, /this\.expressionSelection/);
+  assert.match(controller, /Puedes editar la operación directamente o usar las teclas de la calculadora/);
+  assert.doesNotMatch(controller, /expressionInput\.addEventListener\('focus',[\s\S]*?expressionInput\.blur\(\)/);
+  assert.doesNotMatch(controller, /this\.view\.expression\.focus\(/);
+});
+
+>>>>>>> 73f1389 (release: publicar Calculadora v1.24.1)
 test('expression input formats thousands and always scrolls to the newest end of the expression', async () => {
   const view = await read('../../src/views/CalculatorView.js');
   const formatter = await read('../../src/utils/format.js');
@@ -104,3 +143,24 @@ test('expression input formats thousands and always scrolls to the newest end of
   assert.match(controller, /expressionDisplayPositionToRaw/);
   assert.doesNotMatch(controller, /this\.view\.expression\.focus\(/);
 });
+<<<<<<< HEAD
+=======
+
+
+test('mobile sidebar close control dismisses the drawer and returns keyboard focus to its opener', async () => {
+  const controller = await read('../../src/controllers/CalculatorController.js');
+  const navCss = await read('../../src/styles/navigation.css');
+  assert.match(controller, /toggleSidebarCollapsed\(\)[\s\S]*?window\.innerWidth <= 960[\s\S]*?this\.setSidebarOpen\(false\)[\s\S]*?mobile-menu.*?focus/);
+  assert.match(controller, /const mobileDrawer = window\.innerWidth <= 960/);
+  assert.match(controller, /this\.updateSidebarCollapseControl\(\);[\s\S]*?return;[\s\S]*?const state = this\.sidebarScrollLock/);
+  assert.match(navCss, /body\.menu-open \.sidebar-collapse-button\{display:grid!important/);
+});
+
+test('mobile topbar keeps enough height without the calculator mode switch and centers the global search glyph', async () => {
+  const navCss = await read('../../src/styles/navigation.css');
+  assert.match(navCss, /\.topbar\.topbar-without-mode\{height:auto;min-height:100px/);
+  assert.match(navCss, /\.topbar\.topbar-without-mode \.topbar-actions\{display:flex;align-items:center/);
+  assert.match(navCss, /\.global-search-trigger>span:first-child\{display:inline-grid;place-items:center/);
+  assert.match(navCss, /@media\(max-width:480px\)[\s\S]*?\.topbar\.topbar-without-mode\{min-height:100px/);
+});
+>>>>>>> 73f1389 (release: publicar Calculadora v1.24.1)

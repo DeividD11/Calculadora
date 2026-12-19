@@ -6,9 +6,18 @@ export class ProfileService {
     return result.user;
   }
 
-  async updateProfile({ displayName, username }) {
-    const result = await this.api.request('profile', { action: 'update', displayName, username });
+  async updateProfile(profile) {
+    const result = await this.api.request('profile', { action: 'update', ...profile });
     return result.user;
+  }
+
+  async updateNotifications(preferences) {
+    const result = await this.api.request('profile', { action: 'notifications-update', preferences });
+    return result.preferences;
+  }
+
+  async requestPhoneVerification() {
+    return this.api.request('profile', { action: 'phone-verification-request' });
   }
 
   async uploadAvatar(file) {
@@ -27,9 +36,7 @@ export class ProfileService {
       binary += String.fromCharCode(...bytes.subarray(offset, Math.min(offset + chunkSize, bytes.length)));
     }
     const result = await this.api.request('profile', {
-      action: 'avatar-upload',
-      mimeType: file.type,
-      data: btoa(binary),
+      action: 'avatar-upload', mimeType: file.type, data: btoa(binary),
     });
     return result.user;
   }
