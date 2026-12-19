@@ -69,7 +69,7 @@ test('email change links open an explicit confirmation dialog instead of consumi
 
 test('service worker cache version is bumped so installed clients refresh the changed UI', async () => {
   const worker = await read('../../sw.js');
-  assert.match(worker, /calculadora-static-v37/);
+  assert.match(worker, /calculadora-static-v38/);
   assert.match(worker, /MathTemplateModel\.js/);
   assert.match(worker, /MathTemplateService\.js/);
   assert.match(worker, /MathTemplateView\.js/);

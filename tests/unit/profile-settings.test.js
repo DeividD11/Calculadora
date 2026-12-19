@@ -102,7 +102,7 @@ test('los cambios no guardados, la pantalla de inicio y la navegación legal con
   assert.match(format, /calculadora-timezone/);
   assert.match(terms, /legal-navigation\.js/);
   assert.match(privacy, /legal-navigation\.js/);
-  assert.match(worker, /calculadora-static-v37/);
+  assert.match(worker, /calculadora-static-v38/);
   assert.match(worker, /legal-navigation\.js/);
 });
 

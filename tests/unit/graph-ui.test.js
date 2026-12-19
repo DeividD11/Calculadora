@@ -52,7 +52,7 @@ test('username HTML pattern compiles with the Unicode Sets v flag', async () => 
 
 test('graph assets are included in the offline shell and cache version is renewed', async () => {
   const worker = await read('../../sw.js');
-  assert.match(worker, /calculadora-static-v37/);
+  assert.match(worker, /calculadora-static-v38/);
   assert.match(worker, /GraphModel\.js/);
   assert.match(worker, /GraphService\.js/);
   assert.match(worker, /GraphView\.js/);

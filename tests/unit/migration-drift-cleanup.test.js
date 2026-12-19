@@ -46,3 +46,12 @@ test('migration drift cleanup refuses changed duplicate content without deleting
     await rm(directory, { recursive: true, force: true });
   }
 });
+
+
+test('npm check and test automatically run the safe migration cleanup first', async () => {
+  const packageJson = JSON.parse(await readFile(new URL('../../package.json', import.meta.url), 'utf8'));
+  const cleanupCommand = 'node scripts/clean-migration-drift.mjs';
+  assert.equal(packageJson.scripts.precheck, cleanupCommand);
+  assert.equal(packageJson.scripts.pretest, cleanupCommand);
+  assert.equal(packageJson.scripts['clean:migration-drift'], cleanupCommand);
+});
